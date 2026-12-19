@@ -1,0 +1,119 @@
+.root {
+    -fx-font-family: "Segoe UI", "Inter", "Arial", sans-serif;
+    -fx-background-color: #F4F6F9;
+}
+
+.menu-container {
+    -fx-background-color: linear-gradient(to bottom right, #FFF9F5, #F0F4FF);
+}
+
+.menu-card {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 24px;
+    -fx-padding: 45px 60px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.08), 25, 0, 0, 8);
+}
+
+.app-title {
+    -fx-font-size: 38px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1E293B;
+}
+
+.app-subtitle {
+    -fx-font-size: 15px;
+    -fx-text-fill: #64748B;
+}
+
+.btn-primary {
+    -fx-background-color: #FF4081;
+    -fx-text-fill: white;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-padding: 12px 28px;
+    -fx-background-radius: 12px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(255, 64, 129, 0.35), 12, 0, 0, 4);
+}
+.btn-primary:hover {
+    -fx-background-color: #F50057;
+    -fx-scale-x: 1.02;
+    -fx-scale-y: 1.02;
+}
+
+.btn-secondary {
+    -fx-background-color: #EEF2FF;
+    -fx-text-fill: #3B82F6;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-padding: 12px 28px;
+    -fx-background-radius: 12px;
+    -fx-cursor: hand;
+}
+.btn-secondary:hover {
+    -fx-background-color: #E0E7FF;
+}
+
+.toolbar-modern {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 16px;
+    -fx-padding: 10px 16px;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.07), 16, 0, 0, 4);
+}
+
+.tool-btn {
+    -fx-background-color: #F8FAFC;
+    -fx-text-fill: #334155;
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+    -fx-padding: 8px 14px;
+    -fx-background-radius: 10px;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 10px;
+    -fx-cursor: hand;
+}
+.tool-btn:hover {
+    -fx-background-color: #E2E8F0;
+}
+
+.tool-btn-active {
+    -fx-background-color: #FFE4E6;
+    -fx-text-fill: #E11D48;
+    -fx-border-color: #FDA4AF;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-padding: 8px 14px;
+    -fx-font-weight: bold;
+}
+
+.color-swatch {
+    -fx-min-width: 26px;
+    -fx-min-height: 26px;
+    -fx-max-width: 26px;
+    -fx-max-height: 26px;
+    -fx-background-radius: 13px;
+    -fx-border-radius: 13px;
+    -fx-border-color: rgba(0, 0, 0, 0.15);
+    -fx-border-width: 1.5px;
+    -fx-cursor: hand;
+}
+.color-swatch:hover {
+    -fx-scale-x: 1.15;
+    -fx-scale-y: 1.15;
+}
+
+.canvas-workspace {
+    -fx-background-color: #E2E8F0;
+}
+
+.canvas-paper {
+    -fx-background-color: #FFFFFF;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.18), 30, 0, 0, 10);
+}
+
+.settings-card {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 16px;
+    -fx-padding: 20px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.05), 15, 0, 0, 4);
+}
