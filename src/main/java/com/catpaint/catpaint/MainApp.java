@@ -41,6 +41,10 @@ public class MainApp extends Application {
         switchScene(new PaintView(this));
     }
 
+    public void showNotesView() {
+        switchScene(new NotesView(this));
+    }
+
     public void showSettingsView() {
         switchScene(new SettingsView(this));
     }

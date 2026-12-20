@@ -12,10 +12,10 @@ public class MenuView extends StackPane {
     public MenuView(MainApp app) {
         getStyleClass().add("menu-container");
 
-        VBox card = new VBox(18);
+        VBox card = new VBox(16);
         card.setAlignment(Pos.CENTER);
-        card.setMaxWidth(440);
-        card.setMaxHeight(420);
+        card.setMaxWidth(450);
+        card.setMaxHeight(480);
         card.getStyleClass().add("menu-card");
 
         Label logo = new Label("🐱");
@@ -24,13 +24,18 @@ public class MenuView extends StackPane {
         Label title = new Label("Cat Paint Studio");
         title.getStyleClass().add("app-title");
 
-        Label subtitle = new Label("Disegna, importa immagini e crea con stile 🐾");
+        Label subtitle = new Label("Scegli se dipingere o scrivere 🐾");
         subtitle.getStyleClass().add("app-subtitle");
 
-        Button btnStart = new Button("🎨  Inizia a Disegnare");
-        btnStart.setMaxWidth(Double.MAX_VALUE);
-        btnStart.getStyleClass().add("btn-primary");
-        btnStart.setOnAction(e -> app.showPaintView());
+        Button btnPaint = new Button("🎨  Sezione Disegno");
+        btnPaint.setMaxWidth(Double.MAX_VALUE);
+        btnPaint.getStyleClass().add("btn-primary");
+        btnPaint.setOnAction(e -> app.showPaintView());
+
+        Button btnNotes = new Button("📝  Sezione Scrittura");
+        btnNotes.setMaxWidth(Double.MAX_VALUE);
+        btnNotes.getStyleClass().add("btn-secondary");
+        btnNotes.setOnAction(e -> app.showNotesView());
 
         Button btnSettings = new Button("⚙  Impostazioni");
         btnSettings.setMaxWidth(Double.MAX_VALUE);
@@ -45,7 +50,7 @@ public class MenuView extends StackPane {
             System.exit(0);
         });
 
-        card.getChildren().addAll(logo, title, subtitle, btnStart, btnSettings, btnExit);
+        card.getChildren().addAll(logo, title, subtitle, btnPaint, btnNotes, btnSettings, btnExit);
         getChildren().add(card);
     }
 }
