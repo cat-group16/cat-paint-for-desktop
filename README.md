@@ -18,4 +18,4 @@ Scarica l'ultima versione dalla sezione **[Releases](../../releases)**:
 ## 🛠️ Tecnologie utilizzate
 * Java 21 + JavaFX 21
 * Maven
-* `jpackage` per la generazione degli installer nativi Windows e Linu
+* `jpackage` per la generazione degli installer nativi Windows e Linux
