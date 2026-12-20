@@ -12,8 +12,8 @@ Un'applicazione desktop multipiattaforma per disegnare, modificare immagini e cr
 
 ## 📥 Download e Installazione
 Scarica l'ultima versione per windows clicca **[qui](https://github.com/cat-group16/cat-paint-for-desktop/releases/download/1.2/Cat-Paint-1.2.exe)**:
-* **Windows:** scarica `Cat-Paint-1.1.exe` e avvia l'installer.
-* **Linux (Ubuntu/Debian):** scarica `cat-paint_1.1_amd64.deb` e installalo con `sudo apt install ./cat-paint_1.1_amd64.deb`.
+* **Windows:** scarica `Cat-Paint-1.2.exe` e avvia l'installer.
+* **Linux (Ubuntu/Debian):** scarica `cat-paint_1.2_amd64.deb` e installalo con `sudo apt install ./cat-paint_1.2_amd64.deb`.
 
 ## 🛠️ Tecnologie utilizzate
 * Java 21 + JavaFX 21
