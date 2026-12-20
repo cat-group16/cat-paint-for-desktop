@@ -21,11 +21,11 @@ public class SettingsView extends VBox {
         setAlignment(Pos.TOP_LEFT);
         getStyleClass().add("menu-container");
 
-        Button btnBack = new Button("⬅️  Torna al Menu");
+        Button btnBack = new Button("←  Torna al Menu");
         btnBack.getStyleClass().add("tool-btn");
         btnBack.setOnAction(e -> app.showMenuView());
 
-        Label title = new Label("⚙️ Impostazioni");
+        Label title = new Label("⚙ Impostazioni");
         title.getStyleClass().add("app-title");
 
         VBox infoCard = new VBox(12);
@@ -33,11 +33,11 @@ public class SettingsView extends VBox {
         infoCard.setMaxWidth(550);
 
         Label versionLabel = new Label("Cat Paint Studio • Versione " + UpdateChecker.CURRENT_VERSION + " Desktop");
-        versionLabel.setStyle("-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #1E293B; -fx-cursor: hand;");
+        versionLabel.setStyle("-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #F8FAFC; -fx-cursor: hand;");
         Label hintLabel = new Label("Clicca 7 volte sul titolo sopra per le opzioni sviluppatore");
         hintLabel.getStyleClass().add("app-subtitle");
 
-        Button btnCheckUpdate = new Button("🔄  Controlla aggiornamenti ora");
+        Button btnCheckUpdate = new Button("↻  Controlla aggiornamenti ora");
         btnCheckUpdate.getStyleClass().add("tool-btn");
         btnCheckUpdate.setOnAction(e -> UpdateChecker.checkForUpdates(true));
 
@@ -45,8 +45,8 @@ public class SettingsView extends VBox {
         devCard.getStyleClass().add("settings-card");
         devCard.setMaxWidth(550);
 
-        Label devTitle = new Label("🐱💻 Opzioni Sviluppatore");
-        devTitle.setStyle("-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #2563EB;");
+        Label devTitle = new Label("🐱 Opzioni Sviluppatore");
+        devTitle.setStyle("-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #38BDF8;");
 
         CheckBox switchCatLayout = new CheckBox("Mostra decorazioni gatto nella barra di stato 🐾");
         switchCatLayout.setSelected(prefs.getBoolean(KEY_CAT_LAYOUT, true));
@@ -73,7 +73,7 @@ public class SettingsView extends VBox {
                 prefs.putBoolean(KEY_DEV_MODE, true);
                 devCard.setVisible(true);
                 devCard.setManaged(true);
-                Alert alert = new Alert(Alert.AlertType.INFORMATION, "Ora sei uno sviluppatore! 🐱💻");
+                Alert alert = new Alert(Alert.AlertType.INFORMATION, "Ora sei uno sviluppatore! 🐱");
                 alert.setHeaderText(null);
                 alert.showAndWait();
             }

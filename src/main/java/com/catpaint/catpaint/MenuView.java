@@ -19,7 +19,7 @@ public class MenuView extends StackPane {
         card.getStyleClass().add("menu-card");
 
         Label logo = new Label("🐱");
-        logo.setStyle("-fx-font-size: 56px;");
+        logo.setStyle("-fx-font-size: 56px; -fx-text-fill: #F8FAFC;");
 
         Label title = new Label("Cat Paint Studio");
         title.getStyleClass().add("app-title");
@@ -32,12 +32,12 @@ public class MenuView extends StackPane {
         btnStart.getStyleClass().add("btn-primary");
         btnStart.setOnAction(e -> app.showPaintView());
 
-        Button btnSettings = new Button("⚙️  Impostazioni");
+        Button btnSettings = new Button("⚙  Impostazioni");
         btnSettings.setMaxWidth(Double.MAX_VALUE);
         btnSettings.getStyleClass().add("btn-secondary");
         btnSettings.setOnAction(e -> app.showSettingsView());
 
-        Button btnExit = new Button("🚪  Esci");
+        Button btnExit = new Button("✕  Esci");
         btnExit.setMaxWidth(Double.MAX_VALUE);
         btnExit.getStyleClass().add("btn-exit");
         btnExit.setOnAction(e -> {

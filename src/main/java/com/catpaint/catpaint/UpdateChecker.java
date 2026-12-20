@@ -19,7 +19,7 @@ import java.util.stream.Collectors;
 
 public class UpdateChecker {
 
-    public static final String CURRENT_VERSION = "1.1";
+    public static final String CURRENT_VERSION = "1.2";
 
     private static final String GITHUB_USER = "cat-group16";
     private static final String GITHUB_REPO = "cat-paint-for-desktop";
