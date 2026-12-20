@@ -1,5 +1,6 @@
 package com.catpaint.catpaint;
 
+import javafx.application.Platform;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -14,7 +15,7 @@ public class MenuView extends StackPane {
         VBox card = new VBox(18);
         card.setAlignment(Pos.CENTER);
         card.setMaxWidth(440);
-        card.setMaxHeight(360);
+        card.setMaxHeight(420);
         card.getStyleClass().add("menu-card");
 
         Label logo = new Label("🐱");
@@ -36,7 +37,15 @@ public class MenuView extends StackPane {
         btnSettings.getStyleClass().add("btn-secondary");
         btnSettings.setOnAction(e -> app.showSettingsView());
 
-        card.getChildren().addAll(logo, title, subtitle, btnStart, btnSettings);
+        Button btnExit = new Button("🚪  Esci");
+        btnExit.setMaxWidth(Double.MAX_VALUE);
+        btnExit.getStyleClass().add("btn-exit");
+        btnExit.setOnAction(e -> {
+            Platform.exit();
+            System.exit(0);
+        });
+
+        card.getChildren().addAll(logo, title, subtitle, btnStart, btnSettings, btnExit);
         getChildren().add(card);
     }
 }
