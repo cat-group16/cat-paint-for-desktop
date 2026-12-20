@@ -24,7 +24,8 @@ public class UpdateChecker {
     private static final String GITHUB_REPO = "cat-paint-for-desktop";
 
     private static final String VERSION_URL =
-            "https://githubusercontent.com" + GITHUB_USER + "/" + GITHUB_REPO + "/main/version.txt";
+            "https://githubusercontent.com" + GITHUB_USER + "/" + GITHUB_REPO + "/master/version.txt";
+
 
     private static final String DOWNLOAD_URL_TEMPLATE =
             "https://github.com" + GITHUB_USER + "/" + GITHUB_REPO + "/releases/download/v%s/Cat-Paint-%s.exe";
