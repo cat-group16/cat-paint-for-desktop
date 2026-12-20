@@ -28,14 +28,18 @@ public class SettingsView extends VBox {
         Label title = new Label("⚙️ Impostazioni");
         title.getStyleClass().add("app-title");
 
-        VBox infoCard = new VBox(10);
+        VBox infoCard = new VBox(12);
         infoCard.getStyleClass().add("settings-card");
         infoCard.setMaxWidth(550);
 
-        Label versionLabel = new Label("Cat Paint Studio • Versione 1.0 Desktop");
+        Label versionLabel = new Label("Cat Paint Studio • Versione " + UpdateChecker.CURRENT_VERSION + " Desktop");
         versionLabel.setStyle("-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #1E293B; -fx-cursor: hand;");
         Label hintLabel = new Label("Clicca 7 volte sul titolo sopra per le opzioni sviluppatore");
         hintLabel.getStyleClass().add("app-subtitle");
+
+        Button btnCheckUpdate = new Button("🔄  Controlla aggiornamenti ora");
+        btnCheckUpdate.getStyleClass().add("tool-btn");
+        btnCheckUpdate.setOnAction(e -> UpdateChecker.checkForUpdates(true));
 
         VBox devCard = new VBox(12);
         devCard.getStyleClass().add("settings-card");
@@ -75,7 +79,7 @@ public class SettingsView extends VBox {
             }
         });
 
-        infoCard.getChildren().addAll(versionLabel, hintLabel);
+        infoCard.getChildren().addAll(versionLabel, hintLabel, btnCheckUpdate);
         getChildren().addAll(btnBack, title, infoCard, devCard);
     }
 }
