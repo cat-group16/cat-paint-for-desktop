@@ -1,5 +1,21 @@
-## Ora cat paint è uscito anche per Windows e Debian/Ubuntu e derivate
-# Il codice è stato ricustrurito da zero 
+# 🐱 Cat Paint Studio
 
-## DOWLOAD
-# [scarica catpaint for desktop 1.1 si aggiorna automaticamente](https://github.com/cat-group16/cat-paint-for-desktop/releases/tag/1.1)
+Un'applicazione desktop multipiattaforma per disegnare, modificare immagini e creare con stile, sviluppata in **Java** e **JavaFX**.
+
+## ✨ Funzionalità principali
+* 🎨 **Tavolozza colori completa**: colori rapidi + selettore colore personalizzato (`ColorPicker`).
+* 🖌️ **Pennello regolabile e Gomma**: dimensione del tratto modificabile in tempo reale.
+* ↩️ **Annulla (Undo)**: torna indietro fino a 15 passaggi con un clic.
+* 🔤 **Testo e Immagini**: inserisci scritte personalizzate e importa foto dal computer (`PNG`, `JPG`, `BMP`).
+* 💾 **Esportazione**: salva i tuoi disegni in formato **PNG** ad alta qualità o **JPG**.
+* 🔄 **Aggiornamenti automatici**: controllo automatico delle nuove versioni tramite GitHub Releases.
+
+## 📥 Download e Installazione
+Scarica l'ultima versione dalla sezione **[Releases](../../releases)**:
+* **Windows:** scarica `Cat-Paint-1.1.exe` e avvia l'installer.
+* **Linux (Ubuntu/Debian):** scarica `cat-paint_1.1_amd64.deb` e installalo con `sudo apt install ./cat-paint_1.1_amd64.deb`.
+
+## 🛠️ Tecnologie utilizzate
+* Java 21 + JavaFX 21
+* Maven
+* `jpackage` per la generazione degli installer nativi Windows e Linux
