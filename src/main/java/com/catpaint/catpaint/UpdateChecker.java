@@ -4,7 +4,6 @@ import javafx.application.Platform;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
 
-import java.awt.Desktop;
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.InputStream;
@@ -19,7 +18,7 @@ import java.util.stream.Collectors;
 
 public class UpdateChecker {
 
-    public static final String CURRENT_VERSION = "1.2";
+    public static final String CURRENT_VERSION = "1.4";
 
     private static final String GITHUB_USER = "cat-group16";
     private static final String GITHUB_REPO = "cat-paint-for-desktop";
@@ -54,7 +53,7 @@ public class UpdateChecker {
                         }
                     }
                 } else if (manualCheck) {
-                    Platform.runLater(() -> showInfo("Errore GitHub", "GitHub ha risposto con codice: " + code + "\nControlla che version.txt esista sul ramo master."));
+                    Platform.runLater(() -> showInfo("Errore GitHub", "GitHub ha risposto con codice: " + code));
                 }
             } catch (Exception e) {
                 if (manualCheck) {
@@ -121,7 +120,7 @@ public class UpdateChecker {
                     File tempInstaller = new File(System.getProperty("java.io.tmpdir"), "Cat-Paint-" + newVersion + ".exe");
                     Files.copy(in, tempInstaller.toPath(), StandardCopyOption.REPLACE_EXISTING);
 
-                    Desktop.getDesktop().open(tempInstaller);
+                    new ProcessBuilder(tempInstaller.getAbsolutePath()).start();
                     Platform.exit();
                     System.exit(0);
                 }
