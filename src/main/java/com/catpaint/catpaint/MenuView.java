@@ -7,24 +7,28 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 
+import java.util.prefs.Preferences;
+
 public class MenuView extends StackPane {
 
     public MenuView(MainApp app) {
         getStyleClass().add("menu-container");
+        Preferences prefs = Preferences.userNodeForPackage(MainApp.class);
+        boolean xmasEnabled = prefs.getBoolean(SettingsView.KEY_XMAS_MODE, true);
 
         VBox card = new VBox(16);
         card.setAlignment(Pos.CENTER);
         card.setMaxWidth(450);
-        card.setMaxHeight(480);
+        card.setMaxHeight(490);
         card.getStyleClass().add("menu-card");
 
-        Label logo = new Label("🐱");
-        logo.setStyle("-fx-font-size: 56px; -fx-text-fill: #F8FAFC;");
+        Label logo = new Label(xmasEnabled ? "🎄🐱🎁" : "🐱");
+        logo.setStyle("-fx-font-size: 52px; -fx-text-fill: #F8FAFC;");
 
-        Label title = new Label("Cat Paint Studio");
+        Label title = new Label(xmasEnabled ? "Cat Paint Xmas Studio" : "Cat Paint Studio");
         title.getStyleClass().add("app-title");
 
-        Label subtitle = new Label(LanguageManager.t("menu_sub"));
+        Label subtitle = new Label(xmasEnabled ? "Buone Feste! Disegna o scrivi con magia 🎄🐾" : LanguageManager.t("menu_sub"));
         subtitle.getStyleClass().add("app-subtitle");
 
         Button btnPaint = new Button(LanguageManager.t("menu_draw"));
@@ -52,5 +56,9 @@ public class MenuView extends StackPane {
 
         card.getChildren().addAll(logo, title, subtitle, btnPaint, btnNotes, btnSettings, btnExit);
         getChildren().add(card);
+
+        if (xmasEnabled) {
+            getChildren().add(ChristmasDecorations.createSnowOverlay(1240, 760));
+        }
     }
 }

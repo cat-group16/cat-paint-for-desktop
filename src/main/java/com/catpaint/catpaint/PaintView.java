@@ -26,11 +26,12 @@ public class PaintView extends BorderPane {
         this.app = app;
         getStyleClass().add("canvas-workspace");
         drawingCanvas = new DrawingCanvas(800, 540);
+        boolean xmasEnabled = prefs.getBoolean(SettingsView.KEY_XMAS_MODE, true);
 
         BorderPane header = new BorderPane();
         header.getStyleClass().add("studio-header");
 
-        HBox leftHeader = new HBox(12, createHeaderButton(LanguageManager.t("back_menu"), e -> app.showMenuView()), new Label("🎨 Cat Paint Studio"));
+        HBox leftHeader = new HBox(12, createHeaderButton(LanguageManager.t("back_menu"), e -> app.showMenuView()), new Label(xmasEnabled ? "🎄 Cat Paint Xmas Studio" : "🎨 Cat Paint Studio"));
         leftHeader.setAlignment(Pos.CENTER_LEFT);
         leftHeader.getChildren().get(1).setStyle("-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #F8FAFC;");
 
@@ -55,7 +56,12 @@ public class PaintView extends BorderPane {
         rightHeader.setAlignment(Pos.CENTER_RIGHT);
         header.setLeft(leftHeader);
         header.setRight(rightHeader);
-        setTop(header);
+
+        if (xmasEnabled) {
+            setTop(new VBox(header, ChristmasDecorations.createChristmasLightsBar()));
+        } else {
+            setTop(header);
+        }
 
         VBox leftDock = new VBox(10);
         leftDock.setPrefWidth(160);
@@ -74,6 +80,20 @@ public class PaintView extends BorderPane {
         Button btnImage = createDockButton(LanguageManager.t("image"), e -> FileManager.loadImage(app.getPrimaryStage(), drawingCanvas));
         Button btnPdf = createDockButton(LanguageManager.t("pdf"), e -> FileManager.loadPdf(app.getPrimaryStage(), drawingCanvas));
 
+        leftDock.getChildren().addAll(toolsHeader, btnBrush, btnEraser, importHeader, btnImage, btnPdf);
+
+        if (xmasEnabled) {
+            Label xmasHeader = new Label("TIMBRI NATALE");
+            xmasHeader.getStyleClass().add("panel-section-title");
+            VBox.setMargin(xmasHeader, new Insets(10, 0, 0, 0));
+            HBox stamps = new HBox(6,
+                    createHeaderButton("🎄", e -> drawingCanvas.drawText("🎄")),
+                    createHeaderButton("🎁", e -> drawingCanvas.drawText("🎁")),
+                    createHeaderButton("🎅", e -> drawingCanvas.drawText("🎅"))
+            );
+            leftDock.getChildren().addAll(xmasHeader, stamps);
+        }
+
         Region dockSpacer = new Region();
         VBox.setVgrow(dockSpacer, Priority.ALWAYS);
 
@@ -82,7 +102,7 @@ public class PaintView extends BorderPane {
         btnExit.setMaxWidth(Double.MAX_VALUE);
         btnExit.setOnAction(e -> confirmExit());
 
-        leftDock.getChildren().addAll(toolsHeader, btnBrush, btnEraser, importHeader, btnImage, btnPdf, dockSpacer, btnExit);
+        leftDock.getChildren().addAll(dockSpacer, btnExit);
         VBox leftWrapper = new VBox(leftDock);
         VBox.setVgrow(leftDock, Priority.ALWAYS);
         leftWrapper.setPadding(new Insets(16, 0, 16, 16));

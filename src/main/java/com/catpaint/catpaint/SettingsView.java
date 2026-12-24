@@ -12,6 +12,7 @@ public class SettingsView extends VBox {
 
     public static final String KEY_DEV_MODE = "developer_mode";
     public static final String KEY_CAT_LAYOUT = "cat_layout_enabled";
+    public static final String KEY_XMAS_MODE = "christmas_mode_enabled";
 
     private final Preferences prefs = Preferences.userNodeForPackage(MainApp.class);
     private int devClickCount = 0;
@@ -42,24 +43,28 @@ public class SettingsView extends VBox {
         langLabel.setStyle("-fx-text-fill: #E2E8F0; -fx-font-size: 14px; -fx-font-weight: bold;");
 
         ComboBox<String> langCombo = new ComboBox<>();
-        langCombo.getItems().addAll("Italiano", "English", "Español", "Français");
+        langCombo.getItems().addAll("English", "Italiano", "Español", "Français");
         String current = LanguageManager.getLanguage();
-        if ("en".equals(current)) langCombo.setValue("English");
+        if ("it".equals(current)) langCombo.setValue("Italiano");
         else if ("es".equals(current)) langCombo.setValue("Español");
         else if ("fr".equals(current)) langCombo.setValue("Français");
-        else langCombo.setValue("Italiano");
+        else langCombo.setValue("English");
 
         langCombo.setOnAction(e -> {
             String val = langCombo.getValue();
-            if ("English".equals(val)) LanguageManager.setLanguage("en");
+            if ("Italiano".equals(val)) LanguageManager.setLanguage("it");
             else if ("Español".equals(val)) LanguageManager.setLanguage("es");
             else if ("Français".equals(val)) LanguageManager.setLanguage("fr");
-            else LanguageManager.setLanguage("it");
+            else LanguageManager.setLanguage("en");
             app.showSettingsView();
         });
 
         HBox langBox = new HBox(12, langLabel, langCombo);
         langBox.setAlignment(Pos.CENTER_LEFT);
+
+        CheckBox switchXmas = new CheckBox("Decorazioni di Natale (Neve, Luci e Timbri) 🎄🎁");
+        switchXmas.setSelected(prefs.getBoolean(KEY_XMAS_MODE, true));
+        switchXmas.setOnAction(e -> prefs.putBoolean(KEY_XMAS_MODE, switchXmas.isSelected()));
 
         Button btnCheckUpdate = new Button(LanguageManager.t("check_update"));
         btnCheckUpdate.getStyleClass().add("tool-btn");
@@ -121,7 +126,7 @@ public class SettingsView extends VBox {
             }
         });
 
-        infoCard.getChildren().addAll(versionLabel, hintLabel, langBox, actionButtons);
+        infoCard.getChildren().addAll(versionLabel, hintLabel, langBox, switchXmas, actionButtons);
         getChildren().addAll(btnBack, title, infoCard, devCard);
     }
 }
