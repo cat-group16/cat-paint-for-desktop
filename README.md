@@ -11,7 +11,7 @@ Un'applicazione desktop multipiattaforma per disegnare, modificare immagini e cr
 * 🔄 **Aggiornamenti automatici**: controllo automatico delle nuove versioni tramite GitHub Releases.
 
 ## 📥 Download e Installazione
-**[Scarica l'ultima versione per windows clicca qui](https://github.com/cat-group16/cat-paint-for-desktop/releases/download/v1.5/Cat-Paint-1.5.exe)**:
+**[Scarica l'ultima versione per windows clicca qui](https://github.com/cat-group16/cat-paint-for-desktop/releases/download/v1.6/Cat-Paint-1.6.exe)**:
 
  [Scarica l'ultima versione per Ubuntu/Debian clicca qui](https://github.com/cat-group16/cat-paint-for-desktop/releases/download/v1.3/Cat-Paint-1.3.exe)
 
