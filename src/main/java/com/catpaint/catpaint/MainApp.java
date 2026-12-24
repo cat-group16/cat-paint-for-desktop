@@ -19,7 +19,13 @@ public class MainApp extends Application {
         stage.setTitle("Cat Paint 🐾 Studio");
         stage.setMinWidth(1150);
         stage.setMinHeight(700);
-        showMenuView();
+
+        if (LanguageManager.isFirstRun()) {
+            showSetupView();
+        } else {
+            showMenuView();
+        }
+
         stage.show();
         UpdateChecker.checkForUpdates();
     }
@@ -31,6 +37,10 @@ public class MainApp extends Application {
             scene.getStylesheets().add(cssUrl.toExternalForm());
         }
         primaryStage.setScene(scene);
+    }
+
+    public void showSetupView() {
+        switchScene(new SetupView(this));
     }
 
     public void showMenuView() {

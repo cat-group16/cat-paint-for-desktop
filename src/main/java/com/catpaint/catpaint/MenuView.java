@@ -24,25 +24,25 @@ public class MenuView extends StackPane {
         Label title = new Label("Cat Paint Studio");
         title.getStyleClass().add("app-title");
 
-        Label subtitle = new Label("Scegli se dipingere o scrivere 🐾");
+        Label subtitle = new Label(LanguageManager.t("menu_sub"));
         subtitle.getStyleClass().add("app-subtitle");
 
-        Button btnPaint = new Button("🎨  Sezione Disegno");
+        Button btnPaint = new Button(LanguageManager.t("menu_draw"));
         btnPaint.setMaxWidth(Double.MAX_VALUE);
         btnPaint.getStyleClass().add("btn-primary");
         btnPaint.setOnAction(e -> app.showPaintView());
 
-        Button btnNotes = new Button("📝  Sezione Scrittura");
+        Button btnNotes = new Button(LanguageManager.t("menu_write"));
         btnNotes.setMaxWidth(Double.MAX_VALUE);
         btnNotes.getStyleClass().add("btn-secondary");
         btnNotes.setOnAction(e -> app.showNotesView());
 
-        Button btnSettings = new Button("⚙  Impostazioni");
+        Button btnSettings = new Button(LanguageManager.t("menu_settings"));
         btnSettings.setMaxWidth(Double.MAX_VALUE);
         btnSettings.getStyleClass().add("btn-secondary");
         btnSettings.setOnAction(e -> app.showSettingsView());
 
-        Button btnExit = new Button("✕  Esci");
+        Button btnExit = new Button(LanguageManager.t("menu_exit"));
         btnExit.setMaxWidth(Double.MAX_VALUE);
         btnExit.getStyleClass().add("btn-exit");
         btnExit.setOnAction(e -> {

@@ -30,25 +30,25 @@ public class PaintView extends BorderPane {
         BorderPane header = new BorderPane();
         header.getStyleClass().add("studio-header");
 
-        HBox leftHeader = new HBox(12, createHeaderButton("← Menu", e -> app.showMenuView()), new Label("🎨 Cat Paint • Disegno"));
+        HBox leftHeader = new HBox(12, createHeaderButton(LanguageManager.t("back_menu"), e -> app.showMenuView()), new Label("🎨 Cat Paint Studio"));
         leftHeader.setAlignment(Pos.CENTER_LEFT);
         leftHeader.getChildren().get(1).setStyle("-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #F8FAFC;");
 
-        MenuButton btnSave = new MenuButton("💾 Salva");
+        MenuButton btnSave = new MenuButton(LanguageManager.t("save"));
         btnSave.getStyleClass().add("export-menu-btn");
         btnSave.setMinWidth(Region.USE_PREF_SIZE);
-        MenuItem savePng = new MenuItem("Salva come PNG");
+        MenuItem savePng = new MenuItem("PNG");
         savePng.setOnAction(e -> FileManager.saveDrawing(app.getPrimaryStage(), drawingCanvas, "png"));
-        MenuItem saveJpg = new MenuItem("Salva come JPG");
+        MenuItem saveJpg = new MenuItem("JPG");
         saveJpg.setOnAction(e -> FileManager.saveDrawing(app.getPrimaryStage(), drawingCanvas, "jpg"));
-        MenuItem savePdf = new MenuItem("Esporta come PDF");
+        MenuItem savePdf = new MenuItem("PDF");
         savePdf.setOnAction(e -> FileManager.exportAsPdf(app.getPrimaryStage(), drawingCanvas));
         btnSave.getItems().addAll(savePng, saveJpg, savePdf);
 
         HBox rightHeader = new HBox(10,
-                createHeaderButton("↩ Annulla", e -> drawingCanvas.undo()),
-                createHeaderButton("🗑 Pulisci", e -> drawingCanvas.clearCanvas()),
-                createHeaderButton("📂 Apri", e -> FileManager.openSavedDrawing(app.getPrimaryStage(), drawingCanvas)),
+                createHeaderButton(LanguageManager.t("undo"), e -> drawingCanvas.undo()),
+                createHeaderButton(LanguageManager.t("clear"), e -> drawingCanvas.clearCanvas()),
+                createHeaderButton(LanguageManager.t("open"), e -> FileManager.openSavedDrawing(app.getPrimaryStage(), drawingCanvas)),
                 btnSave,
                 createHeaderButton("⚙", e -> app.showSettingsView())
         );
@@ -61,23 +61,23 @@ public class PaintView extends BorderPane {
         leftDock.setPrefWidth(160);
         leftDock.getStyleClass().add("studio-dock");
 
-        Label toolsHeader = new Label("STRUMENTI");
+        Label toolsHeader = new Label(LanguageManager.t("tools"));
         toolsHeader.getStyleClass().add("panel-section-title");
 
-        btnBrush = createDockButton("🖌 Pennello", e -> activateBrush());
-        btnEraser = createDockButton("⌫ Gomma", e -> activateEraser());
+        btnBrush = createDockButton(LanguageManager.t("brush"), e -> activateBrush());
+        btnEraser = createDockButton(LanguageManager.t("eraser"), e -> activateEraser());
 
-        Label importHeader = new Label("INSERISCI");
+        Label importHeader = new Label(LanguageManager.t("insert"));
         importHeader.getStyleClass().add("panel-section-title");
         VBox.setMargin(importHeader, new Insets(10, 0, 0, 0));
 
-        Button btnImage = createDockButton("🖼 Immagine", e -> FileManager.loadImage(app.getPrimaryStage(), drawingCanvas));
-        Button btnPdf = createDockButton("📄 Pagina PDF", e -> FileManager.loadPdf(app.getPrimaryStage(), drawingCanvas));
+        Button btnImage = createDockButton(LanguageManager.t("image"), e -> FileManager.loadImage(app.getPrimaryStage(), drawingCanvas));
+        Button btnPdf = createDockButton(LanguageManager.t("pdf"), e -> FileManager.loadPdf(app.getPrimaryStage(), drawingCanvas));
 
         Region dockSpacer = new Region();
         VBox.setVgrow(dockSpacer, Priority.ALWAYS);
 
-        Button btnExit = new Button("✕  Esci");
+        Button btnExit = new Button(LanguageManager.t("menu_exit"));
         btnExit.getStyleClass().add("btn-exit-small");
         btnExit.setMaxWidth(Double.MAX_VALUE);
         btnExit.setOnAction(e -> confirmExit());
@@ -99,7 +99,7 @@ public class PaintView extends BorderPane {
         rightDock.setPrefWidth(195);
         rightDock.getStyleClass().add("studio-dock");
 
-        Label brushHeader = new Label("DIMENSIONE TRATTO");
+        Label brushHeader = new Label(LanguageManager.t("stroke_size"));
         brushHeader.getStyleClass().add("panel-section-title");
 
         StackPane previewBox = new StackPane();
@@ -108,18 +108,18 @@ public class PaintView extends BorderPane {
         brushPreviewCircle = new Circle(6, selectedColor);
         previewBox.getChildren().add(brushPreviewCircle);
 
-        Label sizeLabel = new Label("Spessore: 6 px");
+        Label sizeLabel = new Label(LanguageManager.t("thickness") + ": 6 px");
         sizeLabel.setStyle("-fx-text-fill: #CBD5E1; -fx-font-size: 12px; -fx-font-weight: bold;");
 
         Slider sizeSlider = new Slider(2, 42, 6);
         sizeSlider.valueProperty().addListener((obs, oldVal, newVal) -> {
             double size = Math.round(newVal.doubleValue());
             drawingCanvas.setBrushSize(size);
-            sizeLabel.setText("Spessore: " + (int) size + " px");
+            sizeLabel.setText(LanguageManager.t("thickness") + ": " + (int) size + " px");
             brushPreviewCircle.setRadius(Math.min(size / 1.6, 22));
         });
 
-        Label colorHeader = new Label("TAVOLOZZA COLORI");
+        Label colorHeader = new Label(LanguageManager.t("palette"));
         colorHeader.getStyleClass().add("panel-section-title");
 
         GridPane paletteGrid = new GridPane();
@@ -147,7 +147,7 @@ public class PaintView extends BorderPane {
         setRight(rightWrapper);
 
         boolean catEnabled = prefs.getBoolean(SettingsView.KEY_CAT_LAYOUT, true);
-        Label statusLabel = new Label(catEnabled ? "🐾 Cat Paint Pro Studio • Tela 800×540 px 🐱" : "Cat Paint Pro Studio • Tela 800×540 px");
+        Label statusLabel = new Label(catEnabled ? "🐾 Cat Paint Pro Studio • 800×540 px 🐱" : "Cat Paint Pro Studio • 800×540 px");
         statusLabel.setStyle("-fx-text-fill: #64748B; -fx-font-size: 12px;");
         HBox statusBar = new HBox(statusLabel);
         statusBar.setAlignment(Pos.CENTER);
@@ -189,9 +189,9 @@ public class PaintView extends BorderPane {
     }
 
     private void confirmExit() {
-        Alert alert = new Alert(Alert.AlertType.CONFIRMATION, "Eventuali modifiche non salvate andranno perse.");
-        alert.setTitle("Uscita");
-        alert.setHeaderText("Vuoi uscire da Cat Paint Studio?");
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.setTitle("Cat Paint Studio");
+        alert.setHeaderText(LanguageManager.t("menu_exit"));
         alert.showAndWait().ifPresent(r -> { if (r == ButtonType.OK) { Platform.exit(); System.exit(0); } });
     }
 }
