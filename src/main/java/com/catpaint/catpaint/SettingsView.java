@@ -43,19 +43,11 @@ public class SettingsView extends VBox {
         langLabel.setStyle("-fx-text-fill: #E2E8F0; -fx-font-size: 14px; -fx-font-weight: bold;");
 
         ComboBox<String> langCombo = new ComboBox<>();
-        langCombo.getItems().addAll("English", "Italiano", "Español", "Français");
-        String current = LanguageManager.getLanguage();
-        if ("it".equals(current)) langCombo.setValue("Italiano");
-        else if ("es".equals(current)) langCombo.setValue("Español");
-        else if ("fr".equals(current)) langCombo.setValue("Français");
-        else langCombo.setValue("English");
+        langCombo.getItems().addAll("English", "Italiano", "Español", "Français", "Deutsch", "Português", "日本語", "한국어");
+        langCombo.setValue(LanguageManager.getLanguageName(LanguageManager.getLanguage()));
 
         langCombo.setOnAction(e -> {
-            String val = langCombo.getValue();
-            if ("Italiano".equals(val)) LanguageManager.setLanguage("it");
-            else if ("Español".equals(val)) LanguageManager.setLanguage("es");
-            else if ("Français".equals(val)) LanguageManager.setLanguage("fr");
-            else LanguageManager.setLanguage("en");
+            LanguageManager.setLanguage(LanguageManager.getLanguageCode(langCombo.getValue()));
             app.showSettingsView();
         });
 
@@ -99,6 +91,10 @@ public class SettingsView extends VBox {
         switchCatLayout.setSelected(prefs.getBoolean(KEY_CAT_LAYOUT, true));
         switchCatLayout.setOnAction(e -> prefs.putBoolean(KEY_CAT_LAYOUT, switchCatLayout.isSelected()));
 
+        Button btnOpenTerminal = new Button(LanguageManager.t("open_term"));
+        btnOpenTerminal.getStyleClass().add("tool-btn-active");
+        btnOpenTerminal.setOnAction(e -> app.showTerminalView());
+
         Button btnDisableDev = new Button("Disattiva modalità sviluppatore");
         btnDisableDev.getStyleClass().add("tool-btn");
         btnDisableDev.setOnAction(e -> {
@@ -108,7 +104,10 @@ public class SettingsView extends VBox {
             devCard.setManaged(false);
         });
 
-        devCard.getChildren().addAll(devTitle, switchCatLayout, btnDisableDev);
+        HBox devButtons = new HBox(12, btnOpenTerminal, btnDisableDev);
+        devButtons.setAlignment(Pos.CENTER_LEFT);
+
+        devCard.getChildren().addAll(devTitle, switchCatLayout, devButtons);
         boolean isDev = prefs.getBoolean(KEY_DEV_MODE, false);
         devCard.setVisible(isDev);
         devCard.setManaged(isDev);

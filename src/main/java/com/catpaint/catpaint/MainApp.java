@@ -59,6 +59,11 @@ public class MainApp extends Application {
         switchScene(new SettingsView(this));
     }
 
+    public void showTerminalView() {
+        switchScene(new TerminalView(this));
+    }
+
+
     public Stage getPrimaryStage() {
         return primaryStage;
     }

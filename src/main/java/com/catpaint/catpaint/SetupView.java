@@ -29,7 +29,7 @@ public class SetupView extends StackPane {
         subtitle.getStyleClass().add("app-subtitle");
 
         ComboBox<String> langSelector = new ComboBox<>();
-        langSelector.getItems().addAll("English", "Italiano", "Español", "Français");
+        langSelector.getItems().addAll("English", "Italiano", "Español", "Français", "Deutsch", "Português", "日本語", "한국어");
         langSelector.setValue("English");
         langSelector.setMaxWidth(260);
         langSelector.setStyle("-fx-font-size: 15px; -fx-padding: 6px;");
@@ -39,12 +39,7 @@ public class SetupView extends StackPane {
         btnContinue.getStyleClass().add("btn-primary");
 
         langSelector.setOnAction(e -> {
-            String selected = langSelector.getValue();
-            if ("Italiano".equals(selected)) LanguageManager.setLanguage("it");
-            else if ("Español".equals(selected)) LanguageManager.setLanguage("es");
-            else if ("Français".equals(selected)) LanguageManager.setLanguage("fr");
-            else LanguageManager.setLanguage("en");
-
+            LanguageManager.setLanguage(LanguageManager.getLanguageCode(langSelector.getValue()));
             title.setText(LanguageManager.t("welcome_title"));
             subtitle.setText(LanguageManager.t("welcome_sub"));
             btnContinue.setText(LanguageManager.t("btn_continue"));
