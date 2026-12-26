@@ -14,9 +14,12 @@ import java.util.prefs.Preferences;
 
 public class NotesView extends BorderPane {
 
+    private static final int MAX_TXT_CHARS = 1_000_000;
+
     private final MainApp app;
     private final TextArea textArea;
     private final Preferences prefs = Preferences.userNodeForPackage(MainApp.class);
+    private boolean recoveryTriggered = false;
 
     public NotesView(MainApp app) {
         this.app = app;
@@ -79,7 +82,12 @@ public class NotesView extends BorderPane {
         statusLabel.setStyle("-fx-text-fill: #64748B; -fx-font-size: 12px;");
 
         textArea.textProperty().addListener((obs, oldText, newText) -> {
+            if (recoveryTriggered || newText == null) return;
             int chars = newText.length();
+            if (chars >= MAX_TXT_CHARS) {
+                triggerTxtRecovery();
+                return;
+            }
             int words = newText.trim().isEmpty() ? 0 : newText.trim().split("\\s+").length;
             statusLabel.setText((catEnabled ? "🐾 " : "") + chars + " caratteri • " + words + " parole");
         });
@@ -90,6 +98,12 @@ public class NotesView extends BorderPane {
         setBottom(statusBar);
     }
 
+    private void triggerTxtRecovery() {
+        recoveryTriggered = true;
+        textArea.clear();
+        Platform.runLater(() -> app.showRecoveryView(LanguageManager.t("rec_reason_txt_limit")));
+    }
+
     private void openTextFile() {
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Apri file di testo");
@@ -98,7 +112,12 @@ public class NotesView extends BorderPane {
         if (file != null) {
             try {
                 byte[] bytes = Files.readAllBytes(file.toPath());
-                textArea.setText(new String(bytes, StandardCharsets.UTF_8));
+                String content = new String(bytes, StandardCharsets.UTF_8);
+                if (content.length() >= MAX_TXT_CHARS) {
+                    triggerTxtRecovery();
+                    return;
+                }
+                textArea.setText(content);
             } catch (Exception ex) {
                 new Alert(Alert.AlertType.ERROR, "Errore apertura file: " + ex.getMessage()).showAndWait();
             }

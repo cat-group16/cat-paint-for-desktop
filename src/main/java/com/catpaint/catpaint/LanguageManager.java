@@ -45,11 +45,29 @@ public class LanguageManager {
         en.put("reset_content", "Language, preferences, and developer mode will be cleared, returning to initial setup.");
         en.put("open_term", "💻 Open Developer Terminal");
         en.put("term_title", "💻 Developer Terminal");
-        en.put("term_welcome", "Type 'help' to see available commands.");
+        en.put("term_welcome", "Type 'help' to see available commands (or 'recovery' for Recovery Mode).");
         en.put("term_prompt", "Enter a command (e.g. help)...");
         en.put("term_run", "Run");
         en.put("term_unknown", "Unknown command:");
-        en.put("term_help", "Available commands:\n  help          - Show this list\n  version       - Show current version\n  lang <code>   - Change language (en, it, es, fr, de, pt, ja, ko)\n  xmas <on|off> - Enable or disable Christmas theme\n  draw          - Open Drawing Studio\n  notes         - Open Writing Notes\n  update        - Check GitHub updates\n  reset         - Reset app to first run\n  clear         - Clear terminal screen");
+        en.put("term_help", "Available commands:\n  help          - Show this list\n  version       - Show current version\n  lang <code>   - Change language (en, it, es, fr, de, pt, ja, ko)\n  xmas <on|off> - Enable or disable Christmas theme\n  draw          - Open Drawing Studio\n  notes         - Open Writing Notes\n  update        - Check GitHub updates\n  recovery      - Enter System Recovery Mode\n  reset         - Reset app to first run\n  clear         - Clear terminal screen");
+        en.put("rec_title", "⚠ CAT PAINT STUDIO - SYSTEM RECOVERY TERMINAL");
+        en.put("rec_reboot_btn", "↻ Reboot Normal Mode");
+        en.put("rec_banner_title", "CAT PAINT STUDIO - RECOVERY & DIAGNOSTIC ENVIRONMENT");
+        en.put("rec_reason", "[BOOT REASON]:");
+        en.put("rec_reason_cli", "Manual boot via --recovery parameter");
+        en.put("rec_reason_f8", "Manual activation via F8 key");
+        en.put("rec_reason_term", "Manual boot from Developer Terminal");
+        en.put("rec_reason_crash", "Critical startup error:");
+        en.put("rec_reason_txt_limit", "Memory protection: .txt limit of 1,000,000 characters reached");
+        en.put("rec_banner_sub", "Standard graphical interface is disabled for safety.\nType 'help' for the list of recovery commands.");
+        en.put("rec_help", "Available Recovery commands:\n  diag         - Run system, Java, CSS and preferences diagnostics\n  fix-xmas     - Force disable Christmas Mode\n  fix-lang     - Reset default language to English (en)\n  reset-hard   - Perform full factory reset (LanguageManager.resetApp)\n  boot         - Attempt to boot normal graphical interface\n  clear        - Clear terminal screen\n  exit         - Close application");
+        en.put("rec_fix_xmas_ok", "[OK] Christmas Mode successfully disabled.");
+        en.put("rec_fix_lang_ok", "[OK] Language reset to 'en' (English).");
+        en.put("rec_reset_ok", "[OK] Full reset completed. Type 'boot' to start initial setup.");
+        en.put("rec_booting", "Attempting to reboot into normal mode...");
+        en.put("rec_boot_fail", "[ERROR] Reboot failed:");
+        en.put("rec_boot_hint", "Use 'diag' to inspect the issue or 'reset-hard' to restore settings.");
+        en.put("rec_unknown", "Unknown command in Recovery Mode:");
         DICT.put("en", en);
 
         Map<String, String> it = new HashMap<>();
@@ -84,11 +102,29 @@ public class LanguageManager {
         it.put("reset_content", "Verranno azzerate la lingua, le preferenze e la modalità sviluppatore, tornando alla configurazione iniziale.");
         it.put("open_term", "💻 Apri Terminale Sviluppatore");
         it.put("term_title", "💻 Terminale Sviluppatore");
-        it.put("term_welcome", "Digita 'help' per vedere i comandi disponibili.");
+        it.put("term_welcome", "Digita 'help' per i comandi disponibili (oppure 'recovery' per la Recovery Mode).");
         it.put("term_prompt", "Scrivi un comando (es. help)...");
         it.put("term_run", "Esegui");
         it.put("term_unknown", "Comando non riconosciuto:");
-        it.put("term_help", "Comandi disponibili:\n  help          - Mostra questo elenco\n  version       - Mostra la versione attuale\n  lang <codice> - Cambia lingua (en, it, es, fr, de, pt, ja, ko)\n  xmas <on|off> - Attiva o disattiva tema Natale\n  draw          - Apri sezione Disegno\n  notes         - Apri sezione Scrittura\n  update        - Controlla aggiornamenti GitHub\n  reset         - Ripristina l'app al primo avvio\n  clear         - Pulisce lo schermo del terminale");
+        it.put("term_help", "Comandi disponibili:\n  help          - Mostra questo elenco\n  version       - Mostra la versione attuale\n  lang <codice> - Cambia lingua (en, it, es, fr, de, pt, ja, ko)\n  xmas <on|off> - Attiva o disattiva tema Natale\n  draw          - Apri sezione Disegno\n  notes         - Apri sezione Scrittura\n  update        - Controlla aggiornamenti GitHub\n  recovery      - Entra in System Recovery Mode\n  reset         - Ripristina l'app al primo avvio\n  clear         - Pulisce lo schermo del terminale");
+        it.put("rec_title", "⚠ CAT PAINT STUDIO - TERMINALE DI RIPRISTINO SISTEMA");
+        it.put("rec_reboot_btn", "↻ Riavvia in Modalità Normale");
+        it.put("rec_banner_title", "CAT PAINT STUDIO - AMBIENTE DI RECOVERY E DIAGNOSTICA");
+        it.put("rec_reason", "[MOTIVO AVVIO]:");
+        it.put("rec_reason_cli", "Avvio manuale tramite parametro --recovery");
+        it.put("rec_reason_f8", "Attivazione manuale tramite tasto F8");
+        it.put("rec_reason_term", "Avvio manuale dal Terminale Sviluppatore");
+        it.put("rec_reason_crash", "Errore critico all'avvio:");
+        it.put("rec_reason_txt_limit", "Protezione memoria: raggiunto limite di 1.000.000 caratteri nel .txt");
+        it.put("rec_banner_sub", "L'interfaccia grafica standard è disattivata per sicurezza.\nDigita 'help' per l'elenco dei comandi di ripristino.");
+        it.put("rec_help", "Comandi disponibili in Recovery Mode:\n  diag         - Esegue diagnostica di sistema, Java, CSS e preferenze\n  fix-xmas     - Disattiva forzatamente la modalità Natale (Xmas Mode)\n  fix-lang     - Ripristina la lingua predefinita su Inglese (en)\n  reset-hard   - Esegue il reset completo delle impostazioni (LanguageManager.resetApp)\n  boot         - Tenta l'avvio dell'interfaccia grafica normale\n  clear        - Pulisce lo schermo del terminale\n  exit         - Chiude l'applicazione");
+        it.put("rec_fix_xmas_ok", "[OK] Modalità Natale disattivata con successo.");
+        it.put("rec_fix_lang_ok", "[OK] Lingua reimpostata su 'en' (English).");
+        it.put("rec_reset_ok", "[OK] Reset completo effettuato. Digita 'boot' per avviare il Setup iniziale.");
+        it.put("rec_booting", "Tentativo di riavvio in modalità normale...");
+        it.put("rec_boot_fail", "[ERRORE] Riavvio fallito:");
+        it.put("rec_boot_hint", "Usa 'diag' per controllare il problema o 'reset-hard' per ripristinare le impostazioni.");
+        it.put("rec_unknown", "Comando sconosciuto in Recovery Mode:");
         DICT.put("it", it);
 
         Map<String, String> es = new HashMap<>();
@@ -123,13 +159,30 @@ public class LanguageManager {
         es.put("reset_content", "Se borrarán el idioma, las preferencias y el modo desarrollador, volviendo a la configuración inicial.");
         es.put("open_term", "💻 Abrir Terminal de Desarrollador");
         es.put("term_title", "💻 Terminal de Desarrollador");
-        es.put("term_welcome", "Escribe 'help' para ver los comandos disponibles.");
+        es.put("term_welcome", "Escribe 'help' para ver los comandos disponibles (o 'recovery' para Modo Recuperación).");
         es.put("term_prompt", "Escribe un comando (ej. help)...");
         es.put("term_run", "Ejecutar");
         es.put("term_unknown", "Comando desconocido:");
-        es.put("term_help", "Comandos disponibles:\n  help          - Muestra esta lista\n  version       - Muestra la versión actual\n  lang <código> - Cambia idioma (en, it, es, fr, de, pt, ja, ko)\n  xmas <on|off> - Activa o desactiva tema Navidad\n  draw          - Abrir sección Dibujo\n  notes         - Abrir sección Escritura\n  update        - Buscar actualizaciones en GitHub\n  reset         - Restablecer la app al inicio\n  clear         - Limpia la pantalla del terminal");
+        es.put("term_help", "Comandos disponibles:\n  help          - Muestra esta lista\n  version       - Muestra la versión actual\n  lang <código> - Cambia idioma (en, it, es, fr, de, pt, ja, ko)\n  xmas <on|off> - Activa o desactiva tema Navidad\n  draw          - Abrir sección Dibujo\n  notes         - Abrir sección Escritura\n  update        - Buscar actualizaciones en GitHub\n  recovery      - Entrar en Modo Recuperación\n  reset         - Restablecer la app al inicio\n  clear         - Limpia la pantalla del terminal");
+        es.put("rec_title", "⚠ CAT PAINT STUDIO - TERMINAL DE RECUPERACIÓN");
+        es.put("rec_reboot_btn", "↻ Reiniciar en Modo Normal");
+        es.put("rec_banner_title", "CAT PAINT STUDIO - ENTORNO DE RECUPERACIÓN Y DIAGNÓSTICO");
+        es.put("rec_reason", "[MOTIVO DE INICIO]:");
+        es.put("rec_reason_cli", "Inicio manual mediante parámetro --recovery");
+        es.put("rec_reason_f8", "Activación manual mediante tecla F8");
+        es.put("rec_reason_term", "Inicio manual desde el Terminal de Desarrollador");
+        es.put("rec_reason_crash", "Error crítico al iniciar:");
+        es.put("rec_reason_txt_limit", "Protección de memoria: límite de 1.000.000 caracteres alcanzado en .txt");
+        es.put("rec_banner_sub", "La interfaz gráfica estándar está desactivada por seguridad.\nEscribe 'help' para ver los comandos de recuperación.");
+        es.put("rec_help", "Comandos en Modo Recuperación:\n  diag         - Ejecutar diagnóstico de sistema, Java, CSS y preferencias\n  fix-xmas     - Desactivar forzadamente el modo Navidad\n  fix-lang     - Restablecer idioma predeterminado a Inglés (en)\n  reset-hard   - Restablecer ajustes de fábrica (LanguageManager.resetApp)\n  boot         - Intentar iniciar la interfaz gráfica normal\n  clear        - Limpiar pantalla del terminal\n  exit         - Cerrar la aplicación");
+        es.put("rec_fix_xmas_ok", "[OK] Modo Navidad desactivado correctamente.");
+        es.put("rec_fix_lang_ok", "[OK] Idioma restablecido a 'en' (English).");
+        es.put("rec_reset_ok", "[OK] Restablecimiento completo. Escribe 'boot' para iniciar.");
+        es.put("rec_booting", "Intentando reiniciar en modo normal...");
+        es.put("rec_boot_fail", "[ERROR] Fallo al reiniciar:");
+        es.put("rec_boot_hint", "Usa 'diag' para revisar el problema o 'reset-hard' para restaurar.");
+        es.put("rec_unknown", "Comando desconocido en Modo Recuperación:");
         DICT.put("es", es);
-
         Map<String, String> fr = new HashMap<>();
         fr.put("welcome_title", "Bienvenue dans Cat Paint Studio ! 🐾");
         fr.put("welcome_sub", "Choisissez votre langue pour commencer :");
@@ -162,11 +215,29 @@ public class LanguageManager {
         fr.put("reset_content", "La langue, les préférences et le mode développeur seront effacés, revenant à la configuration initiale.");
         fr.put("open_term", "💻 Ouvrir le Terminal Développeur");
         fr.put("term_title", "💻 Terminal Développeur");
-        fr.put("term_welcome", "Tapez 'help' pour voir les commandes disponibles.");
+        fr.put("term_welcome", "Tapez 'help' pour voir les commandes disponibles (ou 'recovery' pour le mode récupération).");
         fr.put("term_prompt", "Entrez une commande (ex. help)...");
         fr.put("term_run", "Exécuter");
         fr.put("term_unknown", "Commande inconnue :");
-        fr.put("term_help", "Commandes disponibles :\n  help          - Affiche cette liste\n  version       - Affiche la version actuelle\n  lang    - Change la langue (en, it, es, fr, de, pt, ja, ko)\n  xmas <on|off> - Active ou désactive le thème Noël\n  draw          - Ouvrir l'espace Dessin\n  notes         - Ouvrir l'espace Écriture\n  update        - Vérifier les mises à jour GitHub\n  reset         - Réinitialiser l'application\n  clear         - Efface l'écran du terminal");
+        fr.put("term_help", "Commandes disponibles :\n  help          - Affiche cette liste\n  version       - Affiche la version actuelle\n  lang    - Change la langue (en, it, es, fr, de, pt, ja, ko)\n  xmas <on|off> - Active ou désactive le thème Noël\n  draw          - Ouvrir l'espace Dessin\n  notes         - Ouvrir l'espace Écriture\n  update        - Vérifier les mises à jour GitHub\n  recovery      - Entrer en mode récupération\n  reset         - Réinitialiser l'application\n  clear         - Efface l'écran du terminal");
+        fr.put("rec_title", "⚠ CAT PAINT STUDIO - TERMINAL DE RÉCUPÉRATION");
+        fr.put("rec_reboot_btn", "↻ Redémarrer en Mode Normal");
+        fr.put("rec_banner_title", "CAT PAINT STUDIO - ENVIRONNEMENT DE RÉCUPÉRATION ET DIAGNOSTIC");
+        fr.put("rec_reason", "[RAISON DU DÉMARRAGE] :");
+        fr.put("rec_reason_cli", "Démarrage manuel via le paramètre --recovery");
+        fr.put("rec_reason_f8", "Activation manuelle via la touche F8");
+        fr.put("rec_reason_term", "Démarrage manuel depuis le Terminal Développeur");
+        fr.put("rec_reason_crash", "Erreur critique au démarrage :");
+        fr.put("rec_reason_txt_limit", "Protection mémoire : limite de 1 000 000 caractères atteinte dans le .txt");
+        fr.put("rec_banner_sub", "L'interface graphique standard est désactivée par sécurité.\nTapez 'help' pour la liste des commandes de récupération.");
+        fr.put("rec_help", "Commandes en Mode Récupération :\n  diag         - Lancer le diagnostic système, Java, CSS et préférences\n  fix-xmas     - Désactiver de force le mode Noël\n  fix-lang     - Réinitialiser la langue par défaut sur Anglais (en)\n  reset-hard   - Réinitialisation complète (LanguageManager.resetApp)\n  boot         - Tenter le démarrage de l'interface normale\n  clear        - Effacer l'écran du terminal\n  exit         - Fermer l'application");
+        fr.put("rec_fix_xmas_ok", "[OK] Mode Noël désactivé avec succès.");
+        fr.put("rec_fix_lang_ok", "[OK] Langue réinitialisée sur 'en' (English).");
+        fr.put("rec_reset_ok", "[OK] Réinitialisation complète effectuée. Tapez 'boot' pour démarrer.");
+        fr.put("rec_booting", "Tentative de redémarrage en mode normal...");
+        fr.put("rec_boot_fail", "[ERREUR] Échec du redémarrage :");
+        fr.put("rec_boot_hint", "Utilisez 'diag' pour vérifier le problème ou 'reset-hard' pour restaurer.");
+        fr.put("rec_unknown", "Commande inconnue en Mode Récupération :");
         DICT.put("fr", fr);
         ExtraLanguages.load(DICT);
     }
@@ -214,8 +285,17 @@ public class LanguageManager {
         }
     }
     public static String t(String key) {
-        String lang = getLanguage();
-        Map<String, String> map = DICT.getOrDefault(lang, DICT.get("en"));
-        return map.getOrDefault(key, key);
+        try {
+            String lang = getLanguage();
+            Map<String, String> map = DICT.getOrDefault(lang, DICT.get("en"));
+            if (map != null && map.containsKey(key)) {
+                return map.get(key);
+            }
+            Map<String, String> fallback = DICT.get("en");
+            return fallback != null ? fallback.getOrDefault(key, key) : key;
+        } catch (Exception e) {
+            Map<String, String> fallback = DICT.get("en");
+            return fallback != null ? fallback.getOrDefault(key, key) : key;
+        }
     }
 }
