@@ -18,8 +18,8 @@ public class SettingsView extends VBox {
     private int devClickCount = 0;
 
     public SettingsView(MainApp app) {
-        setSpacing(20);
-        setPadding(new Insets(35, 60, 35, 60));
+        setSpacing(18);
+        setPadding(new Insets(28, 60, 28, 60));
         setAlignment(Pos.TOP_LEFT);
         getStyleClass().add("menu-container");
 
@@ -30,9 +30,9 @@ public class SettingsView extends VBox {
         Label title = new Label(LanguageManager.t("settings_title"));
         title.getStyleClass().add("app-title");
 
-        VBox infoCard = new VBox(14);
+        VBox infoCard = new VBox(12);
         infoCard.getStyleClass().add("settings-card");
-        infoCard.setMaxWidth(550);
+        infoCard.setMaxWidth(680);
 
         Label versionLabel = new Label("Cat Paint Studio • Versione " + UpdateChecker.CURRENT_VERSION + " Desktop");
         versionLabel.setStyle("-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #F8FAFC; -fx-cursor: hand;");
@@ -80,9 +80,120 @@ public class SettingsView extends VBox {
         HBox actionButtons = new HBox(12, btnCheckUpdate, btnReset);
         actionButtons.setAlignment(Pos.CENTER_LEFT);
 
+        infoCard.getChildren().addAll(versionLabel, hintLabel, langBox, switchXmas, actionButtons);
+
+        VBox usersCard = new VBox(12);
+        usersCard.getStyleClass().add("settings-card");
+        usersCard.setMaxWidth(680);
+
+        Label usersTitle = new Label(LanguageManager.t("users_title"));
+        usersTitle.setStyle("-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #F8FAFC;");
+
+        ComboBox<String> usersCombo = new ComboBox<>();
+        usersCombo.getItems().addAll(UserManager.getUsers());
+        if (UserManager.hasAnyUser()) {
+            usersCombo.setValue(UserManager.getActiveUser());
+        }
+
+        CheckBox checkUserEnabled = new CheckBox(LanguageManager.t("users_enable_toggle"));
+        if (usersCombo.getValue() != null) {
+            checkUserEnabled.setSelected(UserManager.isUserEnabled(usersCombo.getValue()));
+        }
+
+        usersCombo.setOnAction(e -> {
+            String sel = usersCombo.getValue();
+            if (sel != null) {
+                checkUserEnabled.setSelected(UserManager.isUserEnabled(sel));
+            }
+        });
+
+        checkUserEnabled.setOnAction(e -> {
+            String sel = usersCombo.getValue();
+            if (sel != null) {
+                UserManager.setUserEnabled(sel, checkUserEnabled.isSelected());
+                app.showSettingsView();
+            }
+        });
+
+        Button btnSwitchUser = new Button(LanguageManager.t("users_switch_btn"));
+        btnSwitchUser.getStyleClass().add("tool-btn");
+        btnSwitchUser.setOnAction(e -> {
+            String target = usersCombo.getValue();
+            if (target == null || !UserManager.isUserEnabled(target)) return;
+            if (UserManager.hasPassword(target)) {
+                if (askAndVerifyPassword(target, LanguageManager.t("users_pass_login_hdr") + " " + target)) {
+                    UserManager.setActiveUser(target);
+                    app.showSettingsView();
+                }
+            } else {
+                UserManager.setActiveUser(target);
+                app.showSettingsView();
+            }
+        });
+
+        Button btnChangePass = new Button(LanguageManager.t("users_change_pass_btn"));
+        btnChangePass.getStyleClass().add("tool-btn");
+        btnChangePass.setOnAction(e -> {
+            String target = usersCombo.getValue();
+            if (target == null) return;
+            if (UserManager.hasPassword(target)) {
+                if (!askAndVerifyPassword(target, LanguageManager.t("users_pass_old_hdr") + " " + target)) {
+                    return;
+                }
+            }
+            askAndSetNewPassword(target);
+        });
+
+        Button btnRemoveUser = new Button(LanguageManager.t("users_remove_btn"));
+        btnRemoveUser.getStyleClass().add("btn-exit-small");
+        btnRemoveUser.setOnAction(e -> {
+            String target = usersCombo.getValue();
+            if (target == null) return;
+            if (UserManager.getUsers().size() <= 1) {
+                showInfoAlert(LanguageManager.t("users_last_err"));
+                return;
+            }
+            if (UserManager.hasPassword(target)) {
+                if (!askAndVerifyPassword(target, LanguageManager.t("users_pass_del_hdr") + " " + target)) {
+                    return;
+                }
+            }
+            if (UserManager.removeUser(target)) {
+                app.showSettingsView();
+            }
+        });
+
+        HBox manageUserRow = new HBox(10, usersCombo, checkUserEnabled, btnSwitchUser, btnChangePass, btnRemoveUser);
+        manageUserRow.setAlignment(Pos.CENTER_LEFT);
+
+        TextField newUserField = new TextField();
+        newUserField.setPromptText(LanguageManager.t("users_new_prompt"));
+        newUserField.setPrefWidth(180);
+
+        PasswordField newPassField = new PasswordField();
+        newPassField.setPromptText(LanguageManager.t("users_pass_prompt"));
+        newPassField.setPrefWidth(180);
+
+        Button btnAddUser = new Button(LanguageManager.t("users_add_btn"));
+        btnAddUser.getStyleClass().add("tool-btn-active");
+        btnAddUser.setOnAction(e -> {
+            String name = newUserField.getText();
+            String pass = newPassField.getText();
+            if (UserManager.addUser(name, pass, true)) {
+                app.showSettingsView();
+            } else {
+                showInfoAlert(LanguageManager.t("users_invalid_err"));
+            }
+        });
+
+        HBox addUserRow = new HBox(10, newUserField, newPassField, btnAddUser);
+        addUserRow.setAlignment(Pos.CENTER_LEFT);
+
+        usersCard.getChildren().addAll(usersTitle, manageUserRow, addUserRow);
+
         VBox devCard = new VBox(12);
         devCard.getStyleClass().add("settings-card");
-        devCard.setMaxWidth(550);
+        devCard.setMaxWidth(680);
 
         Label devTitle = new Label("🐱 Opzioni Sviluppatore");
         devTitle.setStyle("-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #38BDF8;");
@@ -119,13 +230,57 @@ public class SettingsView extends VBox {
                 prefs.putBoolean(KEY_DEV_MODE, true);
                 devCard.setVisible(true);
                 devCard.setManaged(true);
-                Alert alert = new Alert(Alert.AlertType.INFORMATION, "Ora sei uno sviluppatore! 🐱");
-                alert.setHeaderText(null);
-                alert.showAndWait();
+                showInfoAlert("Ora sei uno sviluppatore! 🐱");
             }
         });
-
-        infoCard.getChildren().addAll(versionLabel, hintLabel, langBox, switchXmas, actionButtons);
-        getChildren().addAll(btnBack, title, infoCard, devCard);
+        getChildren().addAll(btnBack, title, infoCard, usersCard, devCard);
+    }
+    private void askAndSetNewPassword(String username) {
+        var dialog = new Dialog();
+        dialog.setTitle(LanguageManager.t("users_change_pass_btn"));
+        dialog.setHeaderText(LanguageManager.t("users_pass_new_hdr") + " " + username);
+        ButtonType saveBtnType = new ButtonType(LanguageManager.t("users_pass_confirm_btn"), ButtonBar.ButtonData.OK_DONE);
+        dialog.getDialogPane().getButtonTypes().addAll(saveBtnType, ButtonType.CANCEL);
+        PasswordField pf = new PasswordField();
+        pf.setPromptText(LanguageManager.t("users_pass_new_prompt"));
+        VBox content = new VBox(10, pf);
+        content.setPadding(new Insets(10));
+        dialog.getDialogPane().setContent(content);
+        dialog.setResultConverter(dialogButton -> dialogButton == saveBtnType ? pf.getText() : null);
+        var result = dialog.showAndWait();
+        if (result.isPresent()) {
+            String newPass = String.valueOf(result.get());
+            UserManager.setPassword(username, newPass);
+            showInfoAlert(newPass.isEmpty()
+                    ? LanguageManager.t("users_pass_removed_ok")
+                    : LanguageManager.t("users_pass_updated_ok"));
+        }
+    }
+    private boolean askAndVerifyPassword(String username, String headerText) {
+        var dialog = new Dialog();
+        dialog.setTitle(LanguageManager.t("users_pass_dialog_title"));
+        dialog.setHeaderText(headerText);
+        ButtonType loginBtnType = new ButtonType(LanguageManager.t("users_pass_confirm_btn"), ButtonBar.ButtonData.OK_DONE);
+        dialog.getDialogPane().getButtonTypes().addAll(loginBtnType, ButtonType.CANCEL);
+        PasswordField pf = new PasswordField();
+        pf.setPromptText(LanguageManager.t("login_pass_prompt"));
+        VBox content = new VBox(10, pf);
+        content.setPadding(new Insets(10));
+        dialog.getDialogPane().setContent(content);
+        dialog.setResultConverter(dialogButton -> dialogButton == loginBtnType ? pf.getText() : null);
+        var result = dialog.showAndWait();
+        if (result.isPresent()) {
+            if (UserManager.checkPassword(username, String.valueOf(result.get()))) {
+                return true;
+            } else {
+                showInfoAlert(LanguageManager.t("login_wrong_pass"));
+            }
+        }
+        return false;
+    }
+    private void showInfoAlert(String message) {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION, message);
+        alert.setHeaderText(null);
+        alert.showAndWait();
     }
 }

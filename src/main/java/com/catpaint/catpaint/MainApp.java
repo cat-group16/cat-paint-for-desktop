@@ -33,7 +33,15 @@ public class MainApp extends Application {
     }
 
     public void startNormalApp() {
-        Parent initialRoot = LanguageManager.isFirstRun() ? new SetupView(this) : new MenuView(this);
+        Parent initialRoot;
+        String activeUser = UserManager.getActiveUser();
+        if (LanguageManager.isFirstRun()) {
+            initialRoot = new SetupView(this);
+        } else if (UserManager.hasAnyEnabledUser() && UserManager.isUserEnabled(activeUser) && UserManager.hasPassword(activeUser)) {
+            initialRoot = new LoginView(this);
+        } else {
+            initialRoot = new MenuView(this);
+        }
 
         if (mainScene == null) {
             mainScene = new Scene(initialRoot, 1240, 760);
@@ -66,6 +74,10 @@ public class MainApp extends Application {
 
     public void showSetupView() {
         mainScene.setRoot(new SetupView(this));
+    }
+
+    public void showLoginView() {
+        mainScene.setRoot(new LoginView(this));
     }
 
     public void showMenuView() {

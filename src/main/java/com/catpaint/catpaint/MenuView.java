@@ -4,6 +4,7 @@ import javafx.application.Platform;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 
@@ -16,19 +17,33 @@ public class MenuView extends StackPane {
         Preferences prefs = Preferences.userNodeForPackage(MainApp.class);
         boolean xmasEnabled = prefs.getBoolean(SettingsView.KEY_XMAS_MODE, true);
 
-        VBox card = new VBox(16);
+        VBox card = new VBox(15);
         card.setAlignment(Pos.CENTER);
-        card.setMaxWidth(450);
-        card.setMaxHeight(490);
+        card.setMaxWidth(540);
+        card.setMaxHeight(560);
         card.getStyleClass().add("menu-card");
 
+        if (UserManager.hasAnyEnabledUser()) {
+            String activeUser = UserManager.getActiveUser();
+            boolean isProtected = UserManager.hasPassword(activeUser);
+            Button btnUserBadge = new Button((isProtected ? "🔐 " : "👤 ") + activeUser + "  ⇄");
+            btnUserBadge.getStyleClass().add("tool-btn");
+            btnUserBadge.setOnAction(e -> app.showLoginView());
+
+            HBox userBar = new HBox(btnUserBadge);
+            userBar.setAlignment(Pos.CENTER);
+            card.getChildren().add(userBar);
+        }
+
         Label logo = new Label(xmasEnabled ? "🎄🐱🎁" : "🐱");
-        logo.setStyle("-fx-font-size: 52px; -fx-text-fill: #F8FAFC;");
+        logo.setStyle("-fx-font-size: 48px; -fx-text-fill: #F8FAFC;");
 
         Label title = new Label(xmasEnabled ? "Cat Paint Xmas Studio" : "Cat Paint Studio");
         title.getStyleClass().add("app-title");
+        title.setMinWidth(460);
+        title.setAlignment(Pos.CENTER);
 
-        Label subtitle = new Label(xmasEnabled ? "Buone Feste! Disegna o scrivi con magia 🎄🐾" : LanguageManager.t("menu_sub"));
+        Label subtitle = new Label(xmasEnabled ? "Buone Feste! Disegna o scrivi con magia 🎄✨" : LanguageManager.t("menu_sub"));
         subtitle.getStyleClass().add("app-subtitle");
 
         Button btnPaint = new Button(LanguageManager.t("menu_draw"));

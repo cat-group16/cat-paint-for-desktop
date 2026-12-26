@@ -93,7 +93,10 @@ public class TerminalView extends BorderPane {
         bottomBar.setAlignment(Pos.CENTER_LEFT);
         bottomBar.setPadding(new Insets(10, 0, 0, 0));
 
-        Label promptLabel = new Label(recoveryMode ? "RECOVERY>" : "$");
+        String userPrompt = UserManager.hasAnyEnabledUser()
+                ? UserManager.getActiveUser() + "$"
+                : "$";
+        Label promptLabel = new Label(recoveryMode ? "RECOVERY>" : userPrompt);
         promptLabel.setStyle("-fx-text-fill: " + accentColor + "; -fx-font-size: 15px; -fx-font-weight: bold;");
 
         inputField.setPromptText(LanguageManager.t("term_prompt"));
@@ -144,7 +147,10 @@ public class TerminalView extends BorderPane {
             }
             println(LanguageManager.t("rec_banner_sub") + "\n");
         } else {
-            println("Cat Paint Studio Terminal [" + UpdateChecker.CURRENT_VERSION + "]");
+            String activeInfo = UserManager.hasAnyEnabledUser()
+                    ? " - User: " + UserManager.getActiveUser()
+                    : "";
+            println("Cat Paint Studio Terminal [" + UpdateChecker.CURRENT_VERSION + "]" + activeInfo);
             println(LanguageManager.t("term_welcome") + "\n");
         }
     }
@@ -158,7 +164,10 @@ public class TerminalView extends BorderPane {
         commandHistory.add(rawInput);
         historyIndex = commandHistory.size();
 
-        println((recoveryMode ? "RECOVERY> " : "$ ") + rawInput);
+        String prefix = recoveryMode
+                ? "RECOVERY> "
+                : (UserManager.hasAnyEnabledUser() ? UserManager.getActiveUser() + "$ " : "$ ");
+        println(prefix + rawInput);
         executeCommand(rawInput);
     }
 
@@ -167,16 +176,26 @@ public class TerminalView extends BorderPane {
         String cmd = parts[0].toLowerCase();
 
         if (recoveryMode) {
-            handleRecoveryCommands(cmd);
+            handleRecoveryCommands(cmd, parts);
         } else {
             handleStandardCommands(cmd, parts);
         }
     }
 
-    private void handleRecoveryCommands(String cmd) {
+    private void handleRecoveryCommands(String cmd, String[] parts) {
         switch (cmd) {
-            case "help" -> println(LanguageManager.t("rec_help"));
+            case "help" -> {
+                println(LanguageManager.t("rec_help"));
+                println("  users                        - List all users and their status");
+                println("  user enable <name>           - Enable a specific user");
+                println("  user disable <name>          - Disable a specific user");
+                println("  user set-pass <name> <pass>  - Set or change password for a user");
+                println("  user reset-pass <name>       - Remove password from a user");
+                println("  user del <name>              - Delete a user");
+            }
             case "diag" -> runDiagnostics();
+            case "users" -> listUsers();
+            case "user" -> handleUserCommand(parts, true);
             case "fix-xmas" -> {
                 try {
                     prefs.putBoolean(SettingsView.KEY_XMAS_MODE, false);
@@ -215,8 +234,19 @@ public class TerminalView extends BorderPane {
 
     private void handleStandardCommands(String cmd, String[] parts) {
         switch (cmd) {
-            case "help" -> println(LanguageManager.t("term_help"));
+            case "help" -> {
+                println(LanguageManager.t("term_help"));
+                println("  users                        - List all users and their status");
+                println("  user add <name> [pass]       - Add a new user");
+                println("  user enable <name>           - Enable a specific user");
+                println("  user disable <name>          - Disable a specific user");
+                println("  user set-pass <name> <pass>  - Set or change user password");
+                println("  user del <name>              - Remove a user");
+                println("  user switch  [pass]    - Switch active user");
+            }
             case "version" -> println("Cat Paint Studio " + UpdateChecker.CURRENT_VERSION + " (Java " + System.getProperty("java.version") + ")");
+            case "users" -> listUsers();
+            case "user" -> handleUserCommand(parts, false);
             case "lang" -> {
                 if (parts.length < 2) {
                     println("Usage: lang <en|it|es|fr|de|pt|ja|ko>");
@@ -246,7 +276,103 @@ public class TerminalView extends BorderPane {
             default -> println(LanguageManager.t("term_unknown") + " " + cmd);
         }
     }
-
+    private void listUsers() {
+        String active = UserManager.getActiveUser();
+        println("--- USER PROFILES ---");
+        var users = UserManager.getUsers();
+        if (users.isEmpty()) {
+            println("  (No users created yet)");
+            return;
+        }
+        for (Object obj : users) {
+            String u = String.valueOf(obj);
+            boolean enabled = UserManager.isUserEnabled(u);
+            String state = enabled ? "[ENABLED]" : "[DISABLED]";
+            String lock = UserManager.hasPassword(u) ? "[LOCKED]" : "[OPEN]";
+            String marker = (enabled && u.equals(active)) ? " * (active)" : "";
+            println(" - " + u + " " + state + " " + lock + marker);
+        }
+    }
+    private void handleUserCommand(String[] parts, boolean isRecovery) {
+        if (parts.length < 3) {
+            println("Usage: user <add|enable|disable|del|switch|set-pass|reset-pass>  [password]");
+            return;
+        }
+        String action = parts[1].toLowerCase();
+        String target = parts[2];
+        switch (action) {
+            case "add" -> {
+                String pass = parts.length >= 4 ? parts[3] : "";
+                if (UserManager.addUser(target, pass, true)) {
+                    println("[OK] User '" + target + "' created and enabled.");
+                } else {
+                    println("[ERROR] Invalid or existing username.");
+                }
+            }
+            case "enable" -> {
+                if (!UserManager.getUsers().contains(target)) {
+                    println("[ERROR] User not found: " + target);
+                } else {
+                    UserManager.setUserEnabled(target, true);
+                    println("[OK] User '" + target + "' is now ENABLED.");
+                }
+            }
+            case "disable" -> {
+                if (!UserManager.getUsers().contains(target)) {
+                    println("[ERROR] User not found: " + target);
+                } else {
+                    UserManager.setUserEnabled(target, false);
+                    println("[OK] User '" + target + "' is now DISABLED.");
+                }
+            }
+            case "del" -> {
+                if (UserManager.removeUser(target)) {
+                    println("[OK] User '" + target + "' removed.");
+                } else {
+                    println("[ERROR] Cannot remove user (not found or last remaining user).");
+                }
+            }
+            case "switch" -> {
+                if (!UserManager.getUsers().contains(target)) {
+                    println("[ERROR] User not found: " + target);
+                } else if (!UserManager.isUserEnabled(target)) {
+                    println("[ERROR] User '" + target + "' is DISABLED. Enable it first with: user enable " + target);
+                } else if (!isRecovery && UserManager.hasPassword(target)) {
+                    String pass = parts.length >= 4 ? parts[3] : "";
+                    if (UserManager.checkPassword(target, pass)) {
+                        UserManager.setActiveUser(target);
+                        println("[OK] Switched to user: " + target);
+                    } else {
+                        println("[ERROR] Password required or incorrect. Usage: user switch  ");
+                    }
+                } else {
+                    UserManager.setActiveUser(target);
+                    println("[OK] Switched to user: " + target);
+                }
+            }
+            case "set-pass" -> {
+                if (!UserManager.getUsers().contains(target)) {
+                    println("[ERROR] User not found: " + target);
+                } else if (parts.length < 4) {
+                    println("Usage: user set-pass  <new_password>");
+                } else {
+                    UserManager.setPassword(target, parts[3]);
+                    println("[OK] Password updated for user '" + target + "'.");
+                }
+            }
+            case "reset-pass" -> {
+                if (!isRecovery) {
+                    println("[ERROR] 'reset-pass' is only available in Recovery Mode.");
+                } else if (UserManager.getUsers().contains(target)) {
+                    UserManager.setPassword(target, "");
+                    println("[OK] Password removed for user '" + target + "'.");
+                } else {
+                    println("[ERROR] User not found: " + target);
+                }
+            }
+            default -> println("Unknown user action: " + action);
+        }
+    }
     private void runDiagnostics() {
         println("--- SYSTEM DIAGNOSTICS ---");
         println("OS:           " + System.getProperty("os.name") + " (" + System.getProperty("os.arch") + ")");
@@ -258,6 +384,7 @@ public class TerminalView extends BorderPane {
         println("CSS Resource: " + (cssOk ? "[OK] /modern-theme.css" : "[ERROR] /modern-theme.css MISSING!"));
         try {
             println("First Run:    " + LanguageManager.isFirstRun());
+            println("Active User:  " + UserManager.getActiveUser() + " (Total: " + UserManager.getUsers().size() + ")");
             println("Language:     " + LanguageManager.getLanguage());
             println("Xmas Mode:    " + prefs.getBoolean(SettingsView.KEY_XMAS_MODE, true));
             println("Dev Mode:     " + prefs.getBoolean(SettingsView.KEY_DEV_MODE, false));
