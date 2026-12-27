@@ -3,7 +3,7 @@
   <dontWrapJar>false</dontWrapJar>
   <headerType>gui</headerType>
   <jar>C:\Users\crlca\IdeaProjects\cat-paint-for-desktop\out\artifacts\catpaint_jar\catpaint.jar</jar>
-  <outfile>C:\Users\crlca\IdeaProjects\cat-paint-for-desktop\cat-paint.exe</outfile>
+  <outfile>C:\Users\crlca\IdeaProjects\cat-paint-for-desktop\Cat-Paint.exe</outfile>
   <errTitle></errTitle>
   <cmdLine></cmdLine>
   <chdir>.</chdir>
@@ -18,9 +18,9 @@
     <path>jre</path>
     <bundledJre64Bit>true</bundledJre64Bit>
     <bundledJreAsFallback>false</bundledJreAsFallback>
-    <minVersion>21.0.0</minVersion>
+    <minVersion></minVersion>
     <maxVersion></maxVersion>
-    <jdkPreference>preferJre</jdkPreference>
+    <jdkPreference>jdkOnly</jdkPreference>
     <runtimeBits>64/32</runtimeBits>
   </jre>
 </launch4jConfig>
