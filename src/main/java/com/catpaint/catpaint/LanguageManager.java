@@ -73,6 +73,8 @@ public class LanguageManager {
         en.put("rec_unknown", "Unknown command in Recovery Mode:");
         en.put("login_sub_protected", "Password-protected profile");
         en.put("login_sub_open", "Open profile (no password)");
+        en.put("login_sub_disabled", "⛔ Disabled profile");
+        en.put("login_user_disabled", "⛔ This user profile is disabled!");
         en.put("login_pass_prompt", "Enter password...");
         en.put("login_wrong_pass", "❌ Incorrect password!");
         en.put("login_btn", "Sign in →");
@@ -158,6 +160,8 @@ public class LanguageManager {
         it.put("rec_unknown", "Comando sconosciuto in Recovery Mode:");
         it.put("login_sub_protected", "Profilo protetto da password");
         it.put("login_sub_open", "Profilo libero (nessuna password)");
+        it.put("login_sub_disabled", "⛔ Profilo disabilitato");
+        it.put("login_user_disabled", "⛔ Questo profilo utente è disabilitato!");
         it.put("login_pass_prompt", "Inserisci password...");
         it.put("login_wrong_pass", "❌ Password errata!");
         it.put("login_btn", "Accedi →");
@@ -242,6 +246,8 @@ public class LanguageManager {
         es.put("rec_unknown", "Comando desconocido en Modo Recuperación:");
         es.put("login_sub_protected", "Perfil protegido con contraseña");
         es.put("login_sub_open", "Perfil abierto (sin contraseña)");
+        es.put("login_sub_disabled", "⛔ Perfil deshabilitado");
+        es.put("login_user_disabled", "⛔ ¡Este perfil de usuario está deshabilitado!");
         es.put("login_pass_prompt", "Introduce contraseña...");
         es.put("login_wrong_pass", "❌ ¡Contraseña incorrecta!");
         es.put("login_btn", "Entrar →");
@@ -326,6 +332,8 @@ public class LanguageManager {
         fr.put("rec_unknown", "Commande inconnue en Mode Récupération :");
         fr.put("login_sub_protected", "Profil protégé par mot de passe");
         fr.put("login_sub_open", "Profil libre (sans mot de passe)");
+        fr.put("login_sub_disabled", "⛔ Profil désactivé");
+        fr.put("login_user_disabled", "⛔ Ce profil utilisateur est désactivé !");
         fr.put("login_pass_prompt", "Entrez le mot de passe...");
         fr.put("login_wrong_pass", "❌ Mot de passe incorrect !");
         fr.put("login_btn", "Connexion →");

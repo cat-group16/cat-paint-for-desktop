@@ -44,8 +44,16 @@ public class UserManager {
 
     public static void setUserEnabled(String username, boolean enabled) {
         if (username == null || username.trim().isEmpty()) return;
-        String key = KEY_DISABLED_PREFIX + username.trim().toLowerCase();
+        String clean = username.trim();
+        String key = KEY_DISABLED_PREFIX + clean.toLowerCase();
         prefs.putBoolean(key, !enabled);
+
+        if (!enabled && clean.equals(prefs.get(KEY_ACTIVE_USER, ""))) {
+            prefs.remove(KEY_ACTIVE_USER);
+            getActiveUser();
+        } else if (enabled && prefs.get(KEY_ACTIVE_USER, "").isEmpty()) {
+            prefs.put(KEY_ACTIVE_USER, clean);
+        }
     }
 
     public static boolean hasAnyEnabledUser() {
@@ -66,7 +74,7 @@ public class UserManager {
                     return u;
                 }
             }
-            return users.get(0);
+            return "";
         }
         return active;
     }

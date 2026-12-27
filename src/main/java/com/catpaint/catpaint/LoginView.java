@@ -37,7 +37,12 @@ public class LoginView extends StackPane {
 
         ComboBox<String> userCombo = new ComboBox<>();
         userCombo.getItems().addAll(UserManager.getUsers());
-        userCombo.setValue(UserManager.getActiveUser());
+        String activeUser = UserManager.getActiveUser();
+        if (!activeUser.isEmpty()) {
+            userCombo.setValue(activeUser);
+        } else if (!userCombo.getItems().isEmpty()) {
+            userCombo.setValue(userCombo.getItems().get(0));
+        }
         userCombo.setMaxWidth(Double.MAX_VALUE);
 
         PasswordField passField = new PasswordField();
@@ -49,14 +54,21 @@ public class LoginView extends StackPane {
 
         Runnable updatePassVisibility = () -> {
             String selected = userCombo.getValue();
+            boolean enabled = UserManager.isUserEnabled(selected);
             boolean protectedUser = UserManager.hasPassword(selected);
-            passField.setVisible(protectedUser);
-            passField.setManaged(protectedUser);
+
+            passField.setVisible(enabled && protectedUser);
+            passField.setManaged(enabled && protectedUser);
             passField.clear();
             errorLabel.setText("");
-            subtitle.setText(protectedUser
-                    ? LanguageManager.t("login_sub_protected")
-                    : LanguageManager.t("login_sub_open"));
+
+            if (!enabled) {
+                subtitle.setText(LanguageManager.t("login_sub_disabled"));
+            } else if (protectedUser) {
+                subtitle.setText(LanguageManager.t("login_sub_protected"));
+            } else {
+                subtitle.setText(LanguageManager.t("login_sub_open"));
+            }
         };
 
         userCombo.setOnAction(e -> updatePassVisibility.run());
@@ -65,6 +77,11 @@ public class LoginView extends StackPane {
         Runnable tryLogin = () -> {
             String selectedUser = userCombo.getValue();
             if (selectedUser == null) return;
+
+            if (!UserManager.isUserEnabled(selectedUser)) {
+                errorLabel.setText(LanguageManager.t("login_user_disabled"));
+                return;
+            }
 
             if (UserManager.checkPassword(selectedUser, passField.getText())) {
                 UserManager.setActiveUser(selectedUser);

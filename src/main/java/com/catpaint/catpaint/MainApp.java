@@ -35,7 +35,7 @@ public class MainApp extends Application {
     public void startNormalApp() {
         Parent initialRoot;
         String activeUser = UserManager.getActiveUser();
-        if (LanguageManager.isFirstRun()) {
+        if (LanguageManager.isFirstRun() || !UserManager.hasAnyUser()) {
             initialRoot = new SetupView(this);
         } else if (UserManager.hasAnyEnabledUser() && UserManager.isUserEnabled(activeUser) && UserManager.hasPassword(activeUser)) {
             initialRoot = new LoginView(this);

@@ -66,6 +66,8 @@ public class ExtraLanguages {
         de.put("rec_unknown", "Unbekannter Befehl im Wiederherstellungsmodus:");
         de.put("login_sub_protected", "Passwortgeschütztes Profil");
         de.put("login_sub_open", "Offenes Profil (kein Passwort)");
+        de.put("login_sub_disabled", "⛔ Deaktiviertes Profil");
+        de.put("login_user_disabled", "⛔ Dieses Benutzerprofil ist deaktiviert!");
         de.put("login_pass_prompt", "Passwort eingeben...");
         de.put("login_wrong_pass", "❌ Falsches Passwort!");
         de.put("login_btn", "Anmelden →");
@@ -151,6 +153,8 @@ public class ExtraLanguages {
         pt.put("rec_unknown", "Comando desconhecido no Modo de Recuperação:");
         pt.put("login_sub_protected", "Perfil protegido por senha");
         pt.put("login_sub_open", "Perfil aberto (sem senha)");
+        pt.put("login_sub_disabled", "⛔ Perfil desativado");
+        pt.put("login_user_disabled", "⛔ Este perfil de usuário está desativado!");
         pt.put("login_pass_prompt", "Digite a senha...");
         pt.put("login_wrong_pass", "❌ Senha incorreta!");
         pt.put("login_btn", "Entrar →");
@@ -235,6 +239,8 @@ public class ExtraLanguages {
         ja.put("rec_unknown", "リカバリモードで不明なコマンドです:");
         ja.put("login_sub_protected", "パスワード保護されたプロフィール");
         ja.put("login_sub_open", "オープンプロフィール（パスワードなし）");
+        ja.put("login_sub_disabled", "⛔ 無効化されたプロフィール");
+        ja.put("login_user_disabled", "⛔ このユーザープロフィールは無効化されています！");
         ja.put("login_pass_prompt", "パスワードを入力...");
         ja.put("login_wrong_pass", "❌ パスワードが間違っています！");
         ja.put("login_btn", "ログイン →");
@@ -319,6 +325,8 @@ public class ExtraLanguages {
         ko.put("rec_unknown", "복구 모드에서 알 수 없는 명령입니다:");
         ko.put("login_sub_protected", "비밀번호로 보호된 프로필");
         ko.put("login_sub_open", "공개 프로필 (비밀번호 없음)");
+        ko.put("login_sub_disabled", "⛔ 비활성화된 프로필");
+        ko.put("login_user_disabled", "⛔ 이 사용자 프로필은 비활성화되어 있습니다!");
         ko.put("login_pass_prompt", "비밀번호 입력...");
         ko.put("login_wrong_pass", "❌ 비밀번호가 틀렸습니다!");
         ko.put("login_btn", "로그인 →");
