@@ -1,27 +1,40 @@
 package com.catpaint.catpaint;
 
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
 import java.util.prefs.Preferences;
 
 public class LanguageManager {
 
     private static final String KEY_LANG = "app_language";
-    private static final String KEY_FIRST_RUN = "first_run_completed";
+    private static final String KEY_FIRST_RUN = "app_first_run_done";
     private static final Preferences prefs = Preferences.userNodeForPackage(MainApp.class);
 
     private static final Map<String, Map<String, String>> DICT = new HashMap<>();
+    private static String currentLang = "en";
 
     static {
+        initDictionaries();
+        String saved = prefs.get(KEY_LANG, "");
+        if (saved != null && !saved.isBlank() && DICT.containsKey(saved.toLowerCase(Locale.ROOT))) {
+            currentLang = saved.toLowerCase(Locale.ROOT);
+        } else {
+            String sysLang = Locale.getDefault().getLanguage().toLowerCase(Locale.ROOT);
+            currentLang = DICT.containsKey(sysLang) ? sysLang : "en";
+        }
+    }
+
+    private static void initDictionaries() {
         Map<String, String> en = new HashMap<>();
         en.put("welcome_title", "Welcome to Cat Paint Studio! 🐾");
         en.put("welcome_sub", "Choose your language to get started:");
         en.put("btn_continue", "Continue →");
         en.put("setup_user_label", "Create your main profile (required):");
         en.put("setup_user_required", "⚠ Please enter a username to continue!");
-        en.put("menu_sub", "Choose to draw or write 🐾");
+        en.put("menu_sub", "Choose drawing or writing 🐾");
         en.put("menu_draw", "🎨  Drawing Studio");
-        en.put("menu_write", "📝  Writing Notes");
+        en.put("menu_write", "📝  Notes Studio");
         en.put("menu_settings", "⚙  Settings");
         en.put("menu_exit", "✕  Exit");
         en.put("back_menu", "← Menu");
@@ -35,69 +48,104 @@ public class LanguageManager {
         en.put("insert", "INSERT");
         en.put("image", "🖼 Image");
         en.put("pdf", "📄 PDF Page");
-        en.put("stroke_size", "BRUSH SIZE");
-        en.put("thickness", "Size");
+        en.put("stroke_size", "STROKE SIZE");
+        en.put("thickness", "Thickness");
         en.put("palette", "COLOR PALETTE");
         en.put("settings_title", "⚙ Settings");
         en.put("lang_label", "🌐 Interface language:");
         en.put("check_update", "↻  Check for updates now");
         en.put("reset_btn", "⚠  Reset application");
         en.put("reset_title", "Reset Application");
-        en.put("reset_header", "Restore Cat Paint to factory settings?");
-        en.put("reset_content", "Language, preferences, and developer mode will be cleared, returning to initial setup.");
+        en.put("reset_header", "Reset Cat Paint to factory defaults?");
+        en.put("reset_content", "Language, preferences, and developer mode will be cleared.");
         en.put("open_term", "💻 Open Developer Terminal");
         en.put("term_title", "💻 Developer Terminal");
         en.put("term_welcome", "Type 'help' to see available commands (or 'recovery' for Recovery Mode).");
         en.put("term_prompt", "Enter a command (e.g. help)...");
         en.put("term_run", "Run");
         en.put("term_unknown", "Unknown command:");
-        en.put("term_help", "Available commands:\n  help          - Show this list\n  version       - Show current version\n  lang <code>   - Change language (en, it, es, fr, de, pt, ja, ko)\n  xmas <on|off> - Enable or disable Christmas theme\n  draw          - Open Drawing Studio\n  notes         - Open Writing Notes\n  update        - Check GitHub updates\n  recovery      - Enter System Recovery Mode\n  reset         - Reset app to first run\n  clear         - Clear terminal screen");
+        en.put("term_help", "Available commands:\n  help          - Show this list\n  version       - Show current version\n  lang <code>   - Change language (en, it, es, fr, de, pt, ja, ko)\n  xmas <on|off> - Toggle Christmas theme\n  draw          - Open Drawing Studio\n  notes         - Open Notes Studio\n  update        - Check GitHub updates\n  recovery      - Enter System Recovery Mode\n  reset         - Reset app to first run\n  clear         - Clear terminal screen");
         en.put("rec_title", "⚠ CAT PAINT STUDIO - SYSTEM RECOVERY TERMINAL");
-        en.put("rec_reboot_btn", "↻ Reboot Normal Mode");
+        en.put("rec_reboot_btn", "↻ Boot Normal Mode");
         en.put("rec_banner_title", "CAT PAINT STUDIO - RECOVERY & DIAGNOSTIC ENVIRONMENT");
         en.put("rec_reason", "[BOOT REASON]:");
-        en.put("rec_reason_cli", "Manual boot via --recovery parameter");
+        en.put("rec_reason_cli", "Manual launch via --recovery argument");
         en.put("rec_reason_f8", "Manual activation via F8 key");
-        en.put("rec_reason_term", "Manual boot from Developer Terminal");
-        en.put("rec_reason_login", "Recovery access from Login screen");
+        en.put("rec_reason_term", "Manual launch from Developer Terminal");
+        en.put("rec_reason_login", "Recovery access from login screen");
         en.put("rec_reason_crash", "Critical startup error:");
-        en.put("rec_reason_txt_limit", "Memory protection: .txt limit of 1,000,000 characters reached");
-        en.put("rec_banner_sub", "Standard graphical interface is disabled for safety.\nType 'help' for the list of recovery commands.");
-        en.put("rec_help", "Available Recovery commands:\n  diag         - Run system, Java, CSS and preferences diagnostics\n  fix-xmas     - Force disable Christmas Mode\n  fix-lang     - Reset default language to English (en)\n  reset-hard   - Perform full factory reset (LanguageManager.resetApp)\n  boot         - Attempt to boot normal graphical interface\n  clear        - Clear terminal screen\n  exit         - Close application");
-        en.put("rec_fix_xmas_ok", "[OK] Christmas Mode successfully disabled.");
+        en.put("rec_reason_txt_limit", "Memory protection: 1,000,000 character limit reached in .txt");
+        en.put("rec_banner_sub", "Standard UI is disabled for safety.\nType 'help' for recovery commands.");
+        en.put("rec_help", "Recovery Mode commands:\n  diag         - Run system, Java, CSS, and preferences diagnostics\n  fix-xmas     - Force disable Christmas mode\n  fix-lang     - Reset default language to English (en)\n  reset-hard   - Full reset (LanguageManager.resetApp)\n  boot         - Attempt to start normal UI\n  clear        - Clear terminal screen\n  exit         - Exit application");
+        en.put("rec_fix_xmas_ok", "[OK] Christmas mode disabled.");
         en.put("rec_fix_lang_ok", "[OK] Language reset to 'en' (English).");
-        en.put("rec_reset_ok", "[OK] Full reset completed. Type 'boot' to start initial setup.");
-        en.put("rec_booting", "Attempting to reboot into normal mode...");
-        en.put("rec_boot_fail", "[ERROR] Reboot failed:");
-        en.put("rec_boot_hint", "Use 'diag' to inspect the issue or 'reset-hard' to restore settings.");
+        en.put("rec_reset_ok", "[OK] Full reset completed. Type 'boot' to start.");
+        en.put("rec_booting", "Attempting to boot normal mode...");
+        en.put("rec_boot_fail", "[ERROR] Boot failed:");
+        en.put("rec_boot_hint", "Use 'diag' to inspect or 'reset-hard' to restore.");
         en.put("rec_unknown", "Unknown command in Recovery Mode:");
         en.put("login_sub_protected", "Password-protected profile");
         en.put("login_sub_open", "Open profile (no password)");
         en.put("login_sub_disabled", "⛔ Disabled profile");
         en.put("login_user_disabled", "⛔ This user profile is disabled!");
         en.put("login_pass_prompt", "Enter password...");
-        en.put("login_wrong_pass", "❌ Incorrect password!");
+        en.put("login_wrong_pass", "❌ Wrong password!");
         en.put("login_btn", "Sign in →");
         en.put("login_forgot_btn", "⚠ Forgot password? (Recovery)");
-        en.put("users_title", "👥 User Profiles Management");
+        en.put("users_title", "👥 User Profile Management");
         en.put("users_enable_toggle", "Enable selected user");
-        en.put("users_switch_btn", "Switch / Sign in");
+        en.put("users_switch_btn", "Switch / Login");
         en.put("users_change_pass_btn", "🔑 Password");
-        en.put("users_remove_btn", "🗑 Remove User");
+        en.put("users_remove_btn", "🗑 Remove");
         en.put("users_new_prompt", "New username...");
         en.put("users_pass_prompt", "Password (optional)...");
         en.put("users_add_btn", "+ Add");
         en.put("users_last_err", "Cannot delete the last remaining profile.");
-        en.put("users_invalid_err", "Invalid or existing username.");
+        en.put("users_invalid_err", "Invalid or already existing username.");
         en.put("users_pass_dialog_title", "Password Verification");
         en.put("users_pass_confirm_btn", "Confirm");
-        en.put("users_pass_login_hdr", "Enter password to sign in as:");
+        en.put("users_pass_login_hdr", "Enter password for:");
         en.put("users_pass_old_hdr", "Enter current password for:");
         en.put("users_pass_new_hdr", "Set new password for:");
         en.put("users_pass_new_prompt", "New password (leave empty to remove)...");
         en.put("users_pass_updated_ok", "Password updated successfully.");
         en.put("users_pass_removed_ok", "Password removed from profile.");
-        en.put("users_pass_del_hdr", "Confirm password to delete user:");
+        en.put("users_pass_del_hdr", "Confirm password to delete:");
+        en.put("fullscreen_hint", "Press F11 or ESC to exit full screen");
+        en.put("btn_minimize", "🗕 Minimize");
+        en.put("help_title", "❓ Help & Guide");
+        en.put("help_open_tutorial", "Open Interactive Tutorial");
+        en.put("help_sec_shortcuts_title", "⌨ Shortcuts & Window");
+        en.put("help_sec_shortcuts_body", "• F11: Toggle full screen mode.\n• F8: Open System Recovery Mode from any screen.\n• Minimize button: Send the window to the taskbar/dock.");
+        en.put("help_sec_draw_title", "🎨 Drawing Studio");
+        en.put("help_sec_draw_body", "• Switch between Brush and Eraser, adjust stroke size, and pick colors from the palette.\n• Undo/Clear actions help you refine strokes, and you can insert images or PDF pages and export.");
+        en.put("help_sec_notes_title", "📝 Notes Studio");
+        en.put("help_sec_notes_body", "• Open and edit .txt documents cleanly.\n• Exceeding 1,000,000 characters triggers Recovery Mode to protect memory.");
+        en.put("help_sec_users_title", "👥 Profiles & Passwords");
+        en.put("help_sec_users_body", "• Manage multiple users, enable/disable profiles, switch active user, and set or remove passwords (SHA-256).");
+        en.put("help_sec_recovery_title", "⚠ Recovery & Developer Terminal");
+        en.put("help_sec_recovery_body", "• Use the Developer Terminal from Settings for commands like help, lang, xmas, and reset.\n• Use Recovery Mode (F8 or --recovery) for diagnostics, fixes, or hard reset.");
+        en.put("tut_skip", "Skip");
+        en.put("tut_prev", "← Back");
+        en.put("tut_next", "Next →");
+        en.put("tut_start", "Start →");
+        en.put("tut_progress", "Step %d of %d");
+        en.put("tut_cat_pet", "Purrrr~ You clicked the kitten! 🐾");
+        en.put("tut_s1_bubble", "Meow! I'm Micio 🎨");
+        en.put("tut_s1_title", "Welcome to Cat Paint Studio!");
+        en.put("tut_s1_body", "I'll quickly show you how everything works.\nPress F11 anytime for full screen.");
+        en.put("tut_s2_bubble", "Ready to draw? 🖌");
+        en.put("tut_s2_title", "Drawing Area");
+        en.put("tut_s2_body", "Use the brush, eraser, and colors from the sidebar.\nYou can import images or PDFs and save as PNG, JPG, or PDF.");
+        en.put("tut_s3_bubble", "Watch the length! 📝");
+        en.put("tut_s3_title", "Notes Area");
+        en.put("tut_s3_body", "Write and open .txt files comfortably.\nOver 1,000,000 characters triggers Recovery Mode to protect memory.");
+        en.put("tut_s4_bubble", "Security purrs! 🔐");
+        en.put("tut_s4_title", "Profiles & Passwords");
+        en.put("tut_s4_body", "In Settings you can manage multiple users, enable or disable profiles,\nand protect them with a password (SHA-256 hash).");
+        en.put("tut_s5_bubble", "Always by your side! ⚠");
+        en.put("tut_s5_title", "Recovery Mode (F8)");
+        en.put("tut_s5_body", "If anything goes wrong or you forget your password, press F8\nfrom any screen to open the recovery console.");
         DICT.put("en", en);
 
         Map<String, String> it = new HashMap<>();
@@ -106,9 +154,9 @@ public class LanguageManager {
         it.put("btn_continue", "Continua →");
         it.put("setup_user_label", "Crea il tuo profilo principale (obbligatorio):");
         it.put("setup_user_required", "⚠ Inserisci un nome utente per continuare!");
-        it.put("menu_sub", "Scegli se dipingere o scrivere 🐾");
-        it.put("menu_draw", "🎨  Sezione Disegno");
-        it.put("menu_write", "📝  Sezione Scrittura");
+        it.put("menu_sub", "Scegli se disegnare o scrivere 🐾");
+        it.put("menu_draw", "🎨  Area Disegno");
+        it.put("menu_write", "📝  Area Scrittura");
         it.put("menu_settings", "⚙  Impostazioni");
         it.put("menu_exit", "✕  Esci");
         it.put("back_menu", "← Menu");
@@ -128,38 +176,38 @@ public class LanguageManager {
         it.put("settings_title", "⚙ Impostazioni");
         it.put("lang_label", "🌐 Lingua interfaccia:");
         it.put("check_update", "↻  Controlla aggiornamenti ora");
-        it.put("reset_btn", "⚠  Resetta applicazione");
-        it.put("reset_title", "Reset Applicazione");
-        it.put("reset_header", "Vuoi ripristinare Cat Paint alle impostazioni di fabbrica?");
-        it.put("reset_content", "Verranno azzerate la lingua, le preferenze e la modalità sviluppatore, tornando alla configurazione iniziale.");
+        it.put("reset_btn", "⚠  Ripristina applicazione");
+        it.put("reset_title", "Ripristina Applicazione");
+        it.put("reset_header", "Ripristinare Cat Paint alle impostazioni predefinite?");
+        it.put("reset_content", "Lingua, preferenze e modalità sviluppatore verranno cancellate.");
         it.put("open_term", "💻 Apri Terminale Sviluppatore");
         it.put("term_title", "💻 Terminale Sviluppatore");
-        it.put("term_welcome", "Digita 'help' per i comandi disponibili (oppure 'recovery' per la Recovery Mode).");
-        it.put("term_prompt", "Scrivi un comando (es. help)...");
+        it.put("term_welcome", "Digita 'help' per vedere i comandi disponibili (oppure 'recovery' per la Recovery Mode).");
+        it.put("term_prompt", "Inserisci un comando (es. help)...");
         it.put("term_run", "Esegui");
-        it.put("term_unknown", "Comando non riconosciuto:");
-        it.put("term_help", "Comandi disponibili:\n  help          - Mostra questo elenco\n  version       - Mostra la versione attuale\n  lang <codice> - Cambia lingua (en, it, es, fr, de, pt, ja, ko)\n  xmas <on|off> - Attiva o disattiva tema Natale\n  draw          - Apri sezione Disegno\n  notes         - Apri sezione Scrittura\n  update        - Controlla aggiornamenti GitHub\n  recovery      - Entra in System Recovery Mode\n  reset         - Ripristina l'app al primo avvio\n  clear         - Pulisce lo schermo del terminale");
-        it.put("rec_title", "⚠ CAT PAINT STUDIO - TERMINALE DI RIPRISTINO SISTEMA");
-        it.put("rec_reboot_btn", "↻ Riavvia in Modalità Normale");
-        it.put("rec_banner_title", "CAT PAINT STUDIO - AMBIENTE DI RECOVERY E DIAGNOSTICA");
+        it.put("term_unknown", "Comando sconosciuto:");
+        it.put("term_help", "Comandi disponibili:\n  help          - Mostra questo elenco\n  version       - Mostra la versione attuale\n  lang <codice> - Cambia lingua (en, it, es, fr, de, pt, ja, ko)\n  xmas <on|off> - Attiva o disattiva tema Natale\n  draw          - Apri Area Disegno\n  notes         - Apri Area Scrittura\n  update        - Controlla aggiornamenti su GitHub\n  recovery      - Avvia System Recovery Mode\n  reset         - Riporta l'app al primo avvio\n  clear         - Pulisce lo schermo del terminale");
+        it.put("rec_title", "⚠ CAT PAINT STUDIO - TERMINALE DI RIPRISTINO");
+        it.put("rec_reboot_btn", "↻ Avvia Modalità Normale");
+        it.put("rec_banner_title", "CAT PAINT STUDIO - AMBIENTE DI RIPRISTINO E DIAGNOSTICA");
         it.put("rec_reason", "[MOTIVO AVVIO]:");
         it.put("rec_reason_cli", "Avvio manuale tramite parametro --recovery");
         it.put("rec_reason_f8", "Attivazione manuale tramite tasto F8");
         it.put("rec_reason_term", "Avvio manuale dal Terminale Sviluppatore");
-        it.put("rec_reason_login", "Accesso Recovery dalla schermata Login");
+        it.put("rec_reason_login", "Accesso alla Recovery dalla schermata di login");
         it.put("rec_reason_crash", "Errore critico all'avvio:");
-        it.put("rec_reason_txt_limit", "Protezione memoria: raggiunto limite di 1.000.000 caratteri nel .txt");
-        it.put("rec_banner_sub", "L'interfaccia grafica standard è disattivata per sicurezza.\nDigita 'help' per l'elenco dei comandi di ripristino.");
-        it.put("rec_help", "Comandi disponibili in Recovery Mode:\n  diag         - Esegue diagnostica di sistema, Java, CSS e preferenze\n  fix-xmas     - Disattiva forzatamente la modalità Natale (Xmas Mode)\n  fix-lang     - Ripristina la lingua predefinita su Inglese (en)\n  reset-hard   - Esegue il reset completo delle impostazioni (LanguageManager.resetApp)\n  boot         - Tenta l'avvio dell'interfaccia grafica normale\n  clear        - Pulisce lo schermo del terminale\n  exit         - Chiude l'applicazione");
-        it.put("rec_fix_xmas_ok", "[OK] Modalità Natale disattivata con successo.");
+        it.put("rec_reason_txt_limit", "Protezione memoria: raggiunto limite di 1.000.000 caratteri in .txt");
+        it.put("rec_banner_sub", "L'interfaccia normale è disattivata per sicurezza.\nDigita 'help' per i comandi di ripristino.");
+        it.put("rec_help", "Comandi in Recovery Mode:\n  diag         - Esegue diagnostica sistema, Java, CSS e preferenze\n  fix-xmas     - Disattiva forzatamente la modalità Natale\n  fix-lang     - Ripristina lingua predefinita su Inglese (en)\n  reset-hard   - Ripristino completo (LanguageManager.resetApp)\n  boot         - Tenta l'avvio dell'interfaccia normale\n  clear        - Pulisce lo schermo del terminale\n  exit         - Chiude l'applicazione");
+        it.put("rec_fix_xmas_ok", "[OK] Modalità Natale disattivata.");
         it.put("rec_fix_lang_ok", "[OK] Lingua reimpostata su 'en' (English).");
-        it.put("rec_reset_ok", "[OK] Reset completo effettuato. Digita 'boot' per avviare il Setup iniziale.");
-        it.put("rec_booting", "Tentativo di riavvio in modalità normale...");
-        it.put("rec_boot_fail", "[ERRORE] Riavvio fallito:");
-        it.put("rec_boot_hint", "Usa 'diag' per controllare il problema o 'reset-hard' per ripristinare le impostazioni.");
+        it.put("rec_reset_ok", "[OK] Ripristino completo eseguito. Digita 'boot' per avviare.");
+        it.put("rec_booting", "Tentativo di avvio in modalità normale...");
+        it.put("rec_boot_fail", "[ERRORE] Avvio fallito:");
+        it.put("rec_boot_hint", "Usa 'diag' per verificare o 'reset-hard' per ripristinare.");
         it.put("rec_unknown", "Comando sconosciuto in Recovery Mode:");
         it.put("login_sub_protected", "Profilo protetto da password");
-        it.put("login_sub_open", "Profilo libero (nessuna password)");
+        it.put("login_sub_open", "Profilo aperto (senza password)");
         it.put("login_sub_disabled", "⛔ Profilo disabilitato");
         it.put("login_user_disabled", "⛔ Questo profilo utente è disabilitato!");
         it.put("login_pass_prompt", "Inserisci password...");
@@ -170,22 +218,58 @@ public class LanguageManager {
         it.put("users_enable_toggle", "Abilita utente selezionato");
         it.put("users_switch_btn", "Cambia / Accedi");
         it.put("users_change_pass_btn", "🔑 Password");
-        it.put("users_remove_btn", "🗑 Rimuovi Utente");
-        it.put("users_new_prompt", "Nome nuovo utente...");
+        it.put("users_remove_btn", "🗑 Rimuovi");
+        it.put("users_new_prompt", "Nuovo nome utente...");
         it.put("users_pass_prompt", "Password (opzionale)...");
         it.put("users_add_btn", "+ Aggiungi");
-        it.put("users_last_err", "Impossibile eliminare l'unico profilo rimasto.");
+        it.put("users_last_err", "Non puoi eliminare l'ultimo profilo rimasto.");
         it.put("users_invalid_err", "Nome utente non valido o già esistente.");
         it.put("users_pass_dialog_title", "Verifica Password");
         it.put("users_pass_confirm_btn", "Conferma");
-        it.put("users_pass_login_hdr", "Inserisci password per accedere a:");
-        it.put("users_pass_old_hdr", "Inserisci la password attuale di:");
+        it.put("users_pass_login_hdr", "Inserisci la password per:");
+        it.put("users_pass_old_hdr", "Inserisci la password attuale per:");
         it.put("users_pass_new_hdr", "Imposta nuova password per:");
-        it.put("users_pass_new_prompt", "Nuova password (vuota per rimuovere)...");
+        it.put("users_pass_new_prompt", "Nuova password (lascia vuoto per rimuovere)...");
         it.put("users_pass_updated_ok", "Password aggiornata con successo.");
         it.put("users_pass_removed_ok", "Password rimossa dal profilo.");
-        it.put("users_pass_del_hdr", "Conferma password per eliminare l'utente:");
+        it.put("users_pass_del_hdr", "Conferma la password per eliminare:");
+        it.put("fullscreen_hint", "Premi F11 o ESC per uscire dallo schermo intero");
+        it.put("btn_minimize", "🗕 Riduci a icona");
+        it.put("help_title", "❓ Aiuto e Guida");
+        it.put("help_open_tutorial", "Apri Tutorial Interattivo");
+        it.put("help_sec_shortcuts_title", "⌨ Scorciatoie e Finestra");
+        it.put("help_sec_shortcuts_body", "• F11: Attiva o disattiva lo schermo intero.\n• F8: Apre la Recovery Mode da qualsiasi schermata.\n• Riduci a icona: Manda la finestra sulla barra o nel dock.");
+        it.put("help_sec_draw_title", "🎨 Area Disegno");
+        it.put("help_sec_draw_body", "• Alterna Pennello e Gomma, regola lo spessore del tratto e scegli i colori dalla tavolozza.\n• Usa Annulla o Pulisci, importa immagini o pagine PDF e salva il lavoro.");
+        it.put("help_sec_notes_title", "📝 Area Scrittura");
+        it.put("help_sec_notes_body", "• Apri e modifica file .txt in modo semplice.\n• Oltre 1.000.000 di caratteri si attiva la Recovery Mode per proteggere la memoria.");
+        it.put("help_sec_users_title", "👥 Profili e Password");
+        it.put("help_sec_users_body", "• Gestisci più utenti, abilita o disabilita i profili, cambia utente attivo e imposta o rimuovi password (SHA-256).");
+        it.put("help_sec_recovery_title", "⚠ Recovery e Terminale Sviluppatore");
+        it.put("help_sec_recovery_body", "• Usa il Terminale Sviluppatore dalle Impostazioni per comandi come help, lang, xmas e reset.\n• Usa la Recovery Mode (F8 o --recovery) per diagnostica, correzioni o ripristino completo.");
+        it.put("tut_skip", "Salta");
+        it.put("tut_prev", "← Indietro");
+        it.put("tut_next", "Avanti →");
+        it.put("tut_start", "Inizia →");
+        it.put("tut_progress", "Passaggio %d di %d");
+        it.put("tut_cat_pet", "Purrrr~ Hai cliccato sul gattino! 🐾");
+        it.put("tut_s1_bubble", "Miao! Io sono Micio 🎨");
+        it.put("tut_s1_title", "Benvenuto in Cat Paint Studio!");
+        it.put("tut_s1_body", "Ti mostro velocemente come funziona tutto.\nPremi F11 in qualsiasi momento per lo schermo intero.");
+        it.put("tut_s2_bubble", "Pronto a disegnare? 🖌");
+        it.put("tut_s2_title", "Area di Disegno");
+        it.put("tut_s2_body", "Usa pennello, gomma e colori dalla barra laterale.\nPuoi inserire immagini o PDF e salvare in PNG, JPG o PDF.");
+        it.put("tut_s3_bubble", "Occhio alla lunghezza! 📝");
+        it.put("tut_s3_title", "Area di Scrittura");
+        it.put("tut_s3_body", "Scrivi e apri file .txt in tutta comodità.\nOltre 1.000.000 di caratteri si attiva la Recovery Mode per proteggere la memoria.");
+        it.put("tut_s4_bubble", "Fusa di sicurezza! 🔐");
+        it.put("tut_s4_title", "Profili e Password");
+        it.put("tut_s4_body", "Dalle Impostazioni puoi gestire più utenti, attivare o disattivare i profili\ne proteggerli con password (hash SHA-256).");
+        it.put("tut_s5_bubble", "Sempre al tuo fianco! ⚠");
+        it.put("tut_s5_title", "Recovery Mode (F8)");
+        it.put("tut_s5_body", "Se qualcosa va storto o dimentichi la password, premi F8\nda qualsiasi schermata per aprire la console di ripristino.");
         DICT.put("it", it);
+
         Map<String, String> es = new HashMap<>();
         es.put("welcome_title", "¡Bienvenido a Cat Paint Studio! 🐾");
         es.put("welcome_sub", "Elige tu idioma para comenzar:");
@@ -193,13 +277,13 @@ public class LanguageManager {
         es.put("setup_user_label", "Crea tu perfil principal (obligatorio):");
         es.put("setup_user_required", "⚠ ¡Introduce un nombre de usuario para continuar!");
         es.put("menu_sub", "Elige dibujar o escribir 🐾");
-        es.put("menu_draw", "🎨  Sección Dibujo");
-        es.put("menu_write", "📝  Sección Escritura");
+        es.put("menu_draw", "🎨  Área de Dibujo");
+        es.put("menu_write", "📝  Área de Escritura");
         es.put("menu_settings", "⚙  Ajustes");
         es.put("menu_exit", "✕  Salir");
         es.put("back_menu", "← Menú");
         es.put("undo", "↩ Deshacer");
-        es.put("clear", "🗑 Limpiar");
+        es.put("clear", "🗑 Borrar");
         es.put("open", "📂 Abrir");
         es.put("save", "💾 Guardar");
         es.put("tools", "HERRAMIENTAS");
@@ -216,71 +300,107 @@ public class LanguageManager {
         es.put("check_update", "↻  Buscar actualizaciones ahora");
         es.put("reset_btn", "⚠  Restablecer aplicación");
         es.put("reset_title", "Restablecer Aplicación");
-        es.put("reset_header", "¿Restaurar Cat Paint a los ajustes de fábrica?");
-        es.put("reset_content", "Se borrarán el idioma, las preferencias y el modo desarrollador, volviendo a la configuración inicial.");
+        es.put("reset_header", "¿Restablecer Cat Paint a los valores de fábrica?");
+        es.put("reset_content", "Se borrarán el idioma, las preferencias y el modo desarrollador.");
         es.put("open_term", "💻 Abrir Terminal de Desarrollador");
         es.put("term_title", "💻 Terminal de Desarrollador");
         es.put("term_welcome", "Escribe 'help' para ver los comandos disponibles (o 'recovery' para Modo Recuperación).");
-        es.put("term_prompt", "Escribe un comando (ej. help)...");
+        es.put("term_prompt", "Introduce un comando (ej. help)...");
         es.put("term_run", "Ejecutar");
         es.put("term_unknown", "Comando desconocido:");
-        es.put("term_help", "Comandos disponibles:\n  help          - Muestra esta lista\n  version       - Muestra la versión actual\n  lang <código> - Cambia idioma (en, it, es, fr, de, pt, ja, ko)\n  xmas <on|off> - Activa o desactiva tema Navidad\n  draw          - Abrir sección Dibujo\n  notes         - Abrir sección Escritura\n  update        - Buscar actualizaciones en GitHub\n  recovery      - Entrar en Modo Recuperación\n  reset         - Restablecer la app al inicio\n  clear         - Limpia la pantalla del terminal");
+        es.put("term_help", "Comandos disponibles:\n  help          - Mostrar esta lista\n  version       - Mostrar versión actual\n  lang <código> - Cambiar idioma (en, it, es, fr, de, pt, ja, ko)\n  xmas <on|off> - Activar o desactivar tema navideño\n  draw          - Abrir Área de Dibujo\n  notes         - Abrir Área de Escritura\n  update        - Buscar actualizaciones en GitHub\n  recovery      - Iniciar Modo Recuperación\n  reset         - Restablecer app al primer inicio\n  clear         - Limpiar pantalla del terminal");
         es.put("rec_title", "⚠ CAT PAINT STUDIO - TERMINAL DE RECUPERACIÓN");
-        es.put("rec_reboot_btn", "↻ Reiniciar en Modo Normal");
+        es.put("rec_reboot_btn", "↻ Iniciar Modo Normal");
         es.put("rec_banner_title", "CAT PAINT STUDIO - ENTORNO DE RECUPERACIÓN Y DIAGNÓSTICO");
         es.put("rec_reason", "[MOTIVO DE INICIO]:");
         es.put("rec_reason_cli", "Inicio manual mediante parámetro --recovery");
         es.put("rec_reason_f8", "Activación manual mediante tecla F8");
-        es.put("rec_reason_term", "Inicio manual desde el Terminal de Desarrollador");
-        es.put("rec_reason_login", "Acceso a Recuperación desde inicio de sesión");
+        es.put("rec_reason_term", "Inicio manual desde Terminal de Desarrollador");
+        es.put("rec_reason_login", "Acceso a Recuperación desde pantalla de inicio de sesión");
         es.put("rec_reason_crash", "Error crítico al iniciar:");
         es.put("rec_reason_txt_limit", "Protección de memoria: límite de 1.000.000 caracteres alcanzado en .txt");
-        es.put("rec_banner_sub", "La interfaz gráfica estándar está desactivada por seguridad.\nEscribe 'help' para ver los comandos de recuperación.");
-        es.put("rec_help", "Comandos en Modo Recuperación:\n  diag         - Ejecutar diagnóstico de sistema, Java, CSS y preferencias\n  fix-xmas     - Desactivar forzadamente el modo Navidad\n  fix-lang     - Restablecer idioma predeterminado a Inglés (en)\n  reset-hard   - Restablecer ajustes de fábrica (LanguageManager.resetApp)\n  boot         - Intentar iniciar la interfaz gráfica normal\n  clear        - Limpiar pantalla del terminal\n  exit         - Cerrar la aplicación");
-        es.put("rec_fix_xmas_ok", "[OK] Modo Navidad desactivado correctamente.");
+        es.put("rec_banner_sub", "La interfaz normal está desactivada por seguridad.\nEscribe 'help' para ver los comandos de recuperación.");
+        es.put("rec_help", "Comandos en Modo Recuperación:\n  diag         - Ejecutar diagnóstico del sistema, Java, CSS y preferencias\n  fix-xmas     - Desactivar a la fuerza el modo navideño\n  fix-lang     - Restablecer idioma predeterminado a Inglés (en)\n  reset-hard   - Restablecimiento completo (LanguageManager.resetApp)\n  boot         - Intentar iniciar la interfaz normal\n  clear        - Limpiar pantalla del terminal\n  exit         - Cerrar aplicación");
+        es.put("rec_fix_xmas_ok", "[OK] Modo navideño desactivado.");
         es.put("rec_fix_lang_ok", "[OK] Idioma restablecido a 'en' (English).");
-        es.put("rec_reset_ok", "[OK] Restablecimiento completo. Escribe 'boot' para iniciar.");
-        es.put("rec_booting", "Intentando reiniciar en modo normal...");
-        es.put("rec_boot_fail", "[ERROR] Fallo al reiniciar:");
-        es.put("rec_boot_hint", "Usa 'diag' para revisar el problema o 'reset-hard' para restaurar.");
+        es.put("rec_reset_ok", "[OK] Restablecimiento completo realizado. Escribe 'boot' para iniciar.");
+        es.put("rec_booting", "Intentando iniciar en modo normal...");
+        es.put("rec_boot_fail", "[ERROR] Fallo al iniciar:");
+        es.put("rec_boot_hint", "Usa 'diag' para revisar o 'reset-hard' para restablecer.");
         es.put("rec_unknown", "Comando desconocido en Modo Recuperación:");
         es.put("login_sub_protected", "Perfil protegido con contraseña");
         es.put("login_sub_open", "Perfil abierto (sin contraseña)");
         es.put("login_sub_disabled", "⛔ Perfil deshabilitado");
         es.put("login_user_disabled", "⛔ ¡Este perfil de usuario está deshabilitado!");
-        es.put("login_pass_prompt", "Introduce contraseña...");
+        es.put("login_pass_prompt", "Introduce la contraseña...");
         es.put("login_wrong_pass", "❌ ¡Contraseña incorrecta!");
-        es.put("login_btn", "Entrar →");
-        es.put("login_forgot_btn", "⚠ ¿Olvidaste la contraseña? (Recuperación)");
+        es.put("login_btn", "Iniciar sesión →");
+        es.put("login_forgot_btn", "⚠ ¿Olvidaste tu contraseña? (Recuperación)");
         es.put("users_title", "👥 Gestión de Perfiles de Usuario");
         es.put("users_enable_toggle", "Habilitar usuario seleccionado");
         es.put("users_switch_btn", "Cambiar / Entrar");
         es.put("users_change_pass_btn", "🔑 Contraseña");
-        es.put("users_remove_btn", "🗑 Eliminar Usuario");
-        es.put("users_new_prompt", "Nuevo usuario...");
+        es.put("users_remove_btn", "🗑 Eliminar");
+        es.put("users_new_prompt", "Nuevo nombre de usuario...");
         es.put("users_pass_prompt", "Contraseña (opcional)...");
         es.put("users_add_btn", "+ Añadir");
-        es.put("users_last_err", "No se puede eliminar el único perfil restante.");
+        es.put("users_last_err", "No se puede eliminar el último perfil restante.");
         es.put("users_invalid_err", "Nombre de usuario no válido o ya existente.");
         es.put("users_pass_dialog_title", "Verificación de Contraseña");
         es.put("users_pass_confirm_btn", "Confirmar");
-        es.put("users_pass_login_hdr", "Introduce contraseña para acceder a:");
+        es.put("users_pass_login_hdr", "Introduce la contraseña para:");
         es.put("users_pass_old_hdr", "Introduce la contraseña actual de:");
         es.put("users_pass_new_hdr", "Establecer nueva contraseña para:");
         es.put("users_pass_new_prompt", "Nueva contraseña (vacía para quitar)...");
         es.put("users_pass_updated_ok", "Contraseña actualizada correctamente.");
         es.put("users_pass_removed_ok", "Contraseña eliminada del perfil.");
-        es.put("users_pass_del_hdr", "Confirma contraseña para eliminar el usuario:");
+        es.put("users_pass_del_hdr", "Confirma la contraseña para eliminar:");
+        es.put("fullscreen_hint", "Pulsa F11 o ESC para salir de pantalla completa");
+        es.put("btn_minimize", "🗕 Minimizar");
+        es.put("help_title", "❓ Ayuda y Guía");
+        es.put("help_open_tutorial", "Abrir Tutorial Interactivo");
+        es.put("help_sec_shortcuts_title", "⌨ Atajos y Ventana");
+        es.put("help_sec_shortcuts_body", "• F11: Alternar pantalla completa.\n• F8: Abrir Modo Recuperación desde cualquier pantalla.\n• Minimizar: Enviar la ventana a la barra de tareas o dock.");
+        es.put("help_sec_draw_title", "🎨 Área de Dibujo");
+        es.put("help_sec_draw_body", "• Alterna entre Pincel y Borrador, ajusta el grosor y elige colores en la paleta.\n• Usa Deshacer o Borrar, inserta imágenes o páginas PDF y guarda tu obra.");
+        es.put("help_sec_notes_title", "📝 Área de Escritura");
+        es.put("help_sec_notes_body", "• Abre y edita archivos .txt cómodamente.\n• Superar 1.000.000 de caracteres activa el Modo Recuperación para proteger la memoria.");
+        es.put("help_sec_users_title", "👥 Perfiles y Contraseñas");
+        es.put("help_sec_users_body", "• Gestiona varios usuarios, activa o desactiva perfiles, cambia de usuario y configura o quita contraseñas (SHA-256).");
+        es.put("help_sec_recovery_title", "⚠ Recuperación y Terminal de Desarrollador");
+        es.put("help_sec_recovery_body", "• Usa el Terminal de Desarrollador en Ajustes para comandos como help, lang, xmas y reset.\n• Usa el Modo Recuperación (F8 o --recovery) para diagnósticos, correcciones o restablecimiento total.");
+        es.put("tut_skip", "Saltar");
+        es.put("tut_prev", "← Atrás");
+        es.put("tut_next", "Siguiente →");
+        es.put("tut_start", "Empezar →");
+        es.put("tut_progress", "Paso %d de %d");
+        es.put("tut_cat_pet", "¡Purrrr~ Hiciste clic en el gatito! 🐾");
+        es.put("tut_s1_bubble", "¡Miau! Soy Micio 🎨");
+        es.put("tut_s1_title", "¡Bienvenido a Cat Paint Studio!");
+        es.put("tut_s1_body", "Te mostraré rápidamente cómo funciona todo.\nPulsa F11 en cualquier momento para pantalla completa.");
+        es.put("tut_s2_bubble", "¿Listo para dibujar? 🖌");
+        es.put("tut_s2_title", "Área de Dibujo");
+        es.put("tut_s2_body", "Usa el pincel, la goma y los colores de la barra lateral.\nPuedes insertar imágenes o PDF y guardar en PNG, JPG o PDF.");
+        es.put("tut_s3_bubble", "¡Ojo a la longitud! 📝");
+        es.put("tut_s3_title", "Área de Escritura");
+        es.put("tut_s3_body", "Escribe y abre archivos .txt cómodamente.\nCon más de 1.000.000 de caracteres se activa el Modo Recuperación.");
+        es.put("tut_s4_bubble", "¡Ronroneos de seguridad! 🔐");
+        es.put("tut_s4_title", "Perfiles y Contraseñas");
+        es.put("tut_s4_body", "En Ajustes puedes gestionar varios usuarios, activar o desactivar perfiles\ny protegerlos con contraseña (hash SHA-256).");
+        es.put("tut_s5_bubble", "¡Siempre a tu lado! ⚠");
+        es.put("tut_s5_title", "Modo Recuperación (F8)");
+        es.put("tut_s5_body", "Si algo sale mal u olvidas tu contraseña, pulsa F8\ndesde cualquier pantalla para abrir la consola de recuperación.");
         DICT.put("es", es);
+
         Map<String, String> fr = new HashMap<>();
         fr.put("welcome_title", "Bienvenue dans Cat Paint Studio ! 🐾");
         fr.put("welcome_sub", "Choisissez votre langue pour commencer :");
         fr.put("btn_continue", "Continuer →");
         fr.put("setup_user_label", "Créez votre profil principal (obligatoire) :");
-        fr.put("setup_user_required", "⚠ Veuillez entrer un nom d'utilisateur pour continuer !");
+        fr.put("setup_user_required", "⚠ Veuillez saisir un nom d'utilisateur pour continuer !");
         fr.put("menu_sub", "Choisissez de dessiner ou d'écrire 🐾");
-        fr.put("menu_draw", "🎨  Espace Dessin");
-        fr.put("menu_write", "📝  Espace Écriture");
+        fr.put("menu_draw", "🎨  Espace de Dessin");
+        fr.put("menu_write", "📝  Espace d'Écriture");
         fr.put("menu_settings", "⚙  Paramètres");
         fr.put("menu_exit", "✕  Quitter");
         fr.put("back_menu", "← Menu");
@@ -299,39 +419,39 @@ public class LanguageManager {
         fr.put("palette", "PALETTE DE COULEURS");
         fr.put("settings_title", "⚙ Paramètres");
         fr.put("lang_label", "🌐 Langue de l'interface :");
-        fr.put("check_update", "↻  Vérifier les mises à jour");
+        fr.put("check_update", "↻  Rechercher des mises à jour");
         fr.put("reset_btn", "⚠  Réinitialiser l'application");
-        fr.put("reset_title", "Réinitialiser l'application");
-        fr.put("reset_header", "Restaurer Cat Paint aux paramètres d'usine ?");
-        fr.put("reset_content", "La langue, les préférences et le mode développeur seront effacés, revenant à la configuration initiale.");
+        fr.put("reset_title", "Réinitialiser l'Application");
+        fr.put("reset_header", "Réinitialiser Cat Paint aux paramètres d'usine ?");
+        fr.put("reset_content", "La langue, les préférences et le mode développeur seront effacés.");
         fr.put("open_term", "💻 Ouvrir le Terminal Développeur");
         fr.put("term_title", "💻 Terminal Développeur");
-        fr.put("term_welcome", "Tapez 'help' pour voir les commandes disponibles (ou 'recovery' pour le mode récupération).");
+        fr.put("term_welcome", "Tapez 'help' pour voir les commandes disponibles (ou 'recovery' pour le Mode Récupération).");
         fr.put("term_prompt", "Entrez une commande (ex. help)...");
         fr.put("term_run", "Exécuter");
         fr.put("term_unknown", "Commande inconnue :");
-        fr.put("term_help", "Commandes disponibles :\n  help          - Affiche cette liste\n  version       - Affiche la version actuelle\n  lang    - Change la langue (en, it, es, fr, de, pt, ja, ko)\n  xmas <on|off> - Active ou désactive le thème Noël\n  draw          - Ouvrir l'espace Dessin\n  notes         - Ouvrir l'espace Écriture\n  update        - Vérifier les mises à jour GitHub\n  recovery      - Entrer en mode récupération\n  reset         - Réinitialiser l'application\n  clear         - Efface l'écran du terminal");
+        fr.put("term_help", "Commandes disponibles :\n  help          - Afficher cette liste\n  version       - Afficher la version actuelle\n  lang <code>   - Changer de langue (en, it, es, fr, de, pt, ja, ko)\n  xmas <on|off> - Activer ou désactiver le thème Noël\n  draw          - Ouvrir l'Espace de Dessin\n  notes         - Ouvrir l'Espace d'Écriture\n  update        - Vérifier les mises à jour sur GitHub\n  recovery      - Lancer le Mode Récupération\n  reset         - Réinitialiser l'application au premier lancement\n  clear         - Effacer l'écran du terminal");
         fr.put("rec_title", "⚠ CAT PAINT STUDIO - TERMINAL DE RÉCUPÉRATION");
-        fr.put("rec_reboot_btn", "↻ Redémarrer en Mode Normal");
+        fr.put("rec_reboot_btn", "↻ Démarrer en Mode Normal");
         fr.put("rec_banner_title", "CAT PAINT STUDIO - ENVIRONNEMENT DE RÉCUPÉRATION ET DIAGNOSTIC");
         fr.put("rec_reason", "[RAISON DU DÉMARRAGE] :");
-        fr.put("rec_reason_cli", "Démarrage manuel via le paramètre --recovery");
+        fr.put("rec_reason_cli", "Lancement manuel via l'argument --recovery");
         fr.put("rec_reason_f8", "Activation manuelle via la touche F8");
-        fr.put("rec_reason_term", "Démarrage manuel depuis le Terminal Développeur");
-        fr.put("rec_reason_login", "Accès Récupération depuis l'écran de connexion");
+        fr.put("rec_reason_term", "Lancement manuel depuis le Terminal Développeur");
+        fr.put("rec_reason_login", "Accès à la Récupération depuis l'écran de connexion");
         fr.put("rec_reason_crash", "Erreur critique au démarrage :");
-        fr.put("rec_reason_txt_limit", "Protection mémoire : limite de 1 000 000 caractères atteinte dans le .txt");
-        fr.put("rec_banner_sub", "L'interface graphique standard est désactivée par sécurité.\nTapez 'help' pour la liste des commandes de récupération.");
-        fr.put("rec_help", "Commandes en Mode Récupération :\n  diag         - Lancer le diagnostic système, Java, CSS et préférences\n  fix-xmas     - Désactiver de force le mode Noël\n  fix-lang     - Réinitialiser la langue par défaut sur Anglais (en)\n  reset-hard   - Réinitialisation complète (LanguageManager.resetApp)\n  boot         - Tenter le démarrage de l'interface normale\n  clear        - Effacer l'écran du terminal\n  exit         - Fermer l'application");
-        fr.put("rec_fix_xmas_ok", "[OK] Mode Noël désactivé avec succès.");
+        fr.put("rec_reason_txt_limit", "Protection mémoire : limite de 1 000 000 caractères atteinte dans .txt");
+        fr.put("rec_banner_sub", "L'interface normale est désactivée par sécurité.\nTapez 'help' pour les commandes de récupération.");
+        fr.put("rec_help", "Commandes en Mode Récupération :\n  diag         - Lancer le diagnostic système, Java, CSS et préférences\n  fix-xmas     - Désactiver de force le mode Noël\n  fix-lang     - Réinitialiser la langue par défaut sur Anglais (en)\n  reset-hard   - Réinitialisation complète (LanguageManager.resetApp)\n  boot         - Tenter de démarrer l'interface normale\n  clear        - Effacer l'écran du terminal\n  exit         - Fermer l'application");
+        fr.put("rec_fix_xmas_ok", "[OK] Mode Noël désactivé.");
         fr.put("rec_fix_lang_ok", "[OK] Langue réinitialisée sur 'en' (English).");
-        fr.put("rec_reset_ok", "[OK] Réinitialisation complète effectuée. Tapez 'boot' pour démarrer.");
-        fr.put("rec_booting", "Tentative de redémarrage en mode normal...");
-        fr.put("rec_boot_fail", "[ERREUR] Échec du redémarrage :");
-        fr.put("rec_boot_hint", "Utilisez 'diag' pour vérifier le problème ou 'reset-hard' pour restaurer.");
+        fr.put("rec_reset_ok", "[OK] Réinitialisation complète terminée. Tapez 'boot' pour démarrer.");
+        fr.put("rec_booting", "Tentative de démarrage en mode normal...");
+        fr.put("rec_boot_fail", "[ERREUR] Échec du démarrage :");
+        fr.put("rec_boot_hint", "Utilisez 'diag' pour vérifier ou 'reset-hard' pour restaurer.");
         fr.put("rec_unknown", "Commande inconnue en Mode Récupération :");
         fr.put("login_sub_protected", "Profil protégé par mot de passe");
-        fr.put("login_sub_open", "Profil libre (sans mot de passe)");
+        fr.put("login_sub_open", "Profil ouvert (sans mot de passe)");
         fr.put("login_sub_disabled", "⛔ Profil désactivé");
         fr.put("login_user_disabled", "⛔ Ce profil utilisateur est désactivé !");
         fr.put("login_pass_prompt", "Entrez le mot de passe...");
@@ -343,78 +463,125 @@ public class LanguageManager {
         fr.put("users_switch_btn", "Changer / Connexion");
         fr.put("users_change_pass_btn", "🔑 Mot de passe");
         fr.put("users_remove_btn", "🗑 Supprimer");
-        fr.put("users_new_prompt", "Nouvel utilisateur...");
-        fr.put("users_pass_prompt", "Mot de passe (optionnel)...");
+        fr.put("users_new_prompt", "Nouveau nom d'utilisateur...");
+        fr.put("users_pass_prompt", "Mot de passe (facultatif)...");
         fr.put("users_add_btn", "+ Ajouter");
-        fr.put("users_last_err", "Impossible de supprimer le seul profil restant.");
+        fr.put("users_last_err", "Impossible de supprimer le dernier profil restant.");
         fr.put("users_invalid_err", "Nom d'utilisateur invalide ou déjà existant.");
-        fr.put("users_pass_dialog_title", "Vérification du mot de passe");
+        fr.put("users_pass_dialog_title", "Vérification du Mot de Passe");
         fr.put("users_pass_confirm_btn", "Confirmer");
-        fr.put("users_pass_login_hdr", "Entrez le mot de passe pour accéder à :");
+        fr.put("users_pass_login_hdr", "Entrez le mot de passe pour :");
         fr.put("users_pass_old_hdr", "Entrez le mot de passe actuel de :");
         fr.put("users_pass_new_hdr", "Définir un nouveau mot de passe pour :");
-        fr.put("users_pass_new_prompt", "Nouveau mot de passe (vide pour supprimer)...");
-        fr.put("users_pass_updated_ok", "Mot de passe mis à jour avec succès.");
+        fr.put("users_pass_new_prompt", "Nouveau mot de passe (laisser vide pour supprimer)...");
+        fr.put("users_pass_updated_ok", "Mot de passe mis à jour.");
         fr.put("users_pass_removed_ok", "Mot de passe supprimé du profil.");
         fr.put("users_pass_del_hdr", "Confirmez le mot de passe pour supprimer :");
+        fr.put("fullscreen_hint", "Appuyez sur F11 ou ÉCHAP pour quitter le plein écran");
+        fr.put("btn_minimize", "🗕 Réduire");
+        fr.put("help_title", "❓ Aide et Guide");
+        fr.put("help_open_tutorial", "Ouvrir le Tutoriel Interactif");
+        fr.put("help_sec_shortcuts_title", "⌨ Raccourcis et Fenêtre");
+        fr.put("help_sec_shortcuts_body", "• F11 : Basculer en plein écran.\n• F8 : Ouvrir le Mode Récupération depuis n'importe quel écran.\n• Réduire : Envoyer la fenêtre dans la barre des tâches ou le dock.");
+        fr.put("help_sec_draw_title", "🎨 Espace de Dessin");
+        fr.put("help_sec_draw_body", "• Alternez Pinceau et Gomme, réglez l'épaisseur du trait et choisissez des couleurs dans la palette.\n• Utilisez Annuler ou Effacer, insérez des images ou pages PDF et enregistrez.");
+        fr.put("help_sec_notes_title", "📝 Espace d'Écriture");
+        fr.put("help_sec_notes_body", "• Ouvrez et modifiez des fichiers .txt facilement.\n• Au-delà de 1 000 000 de caractères, le Mode Récupération s'active pour protéger la mémoire.");
+        fr.put("help_sec_users_title", "👥 Profils et Mots de passe");
+        fr.put("help_sec_users_body", "• Gérez plusieurs utilisateurs, activez/désactivez les profils, changez d'utilisateur et définissez ou supprimez des mots de passe (SHA-256).");
+        fr.put("help_sec_recovery_title", "⚠ Récupération et Terminal Développeur");
+        fr.put("help_sec_recovery_body", "• Utilisez le Terminal Développeur dans Paramètres pour des commandes comme help, lang, xmas et reset.\n• Utilisez le Mode Récupération (F8 ou --recovery) pour le diagnostic, les correctifs ou la réinitialisation complète.");
+        fr.put("tut_skip", "Passer");
+        fr.put("tut_prev", "← Retour");
+        fr.put("tut_next", "Suivant →");
+        fr.put("tut_start", "Commencer →");
+        fr.put("tut_progress", "Étape %d sur %d");
+        fr.put("tut_cat_pet", "Ronron~ Vous avez cliqué sur le chaton ! 🐾");
+        fr.put("tut_s1_bubble", "Miaou ! Je suis Micio 🎨");
+        fr.put("tut_s1_title", "Bienvenue dans Cat Paint Studio !");
+        fr.put("tut_s1_body", "Je vais vous montrer rapidement comment tout fonctionne.\nAppuyez sur F11 à tout moment pour le plein écran.");
+        fr.put("tut_s2_bubble", "Prêt à dessiner ? 🖌");
+        fr.put("tut_s2_title", "Espace de Dessin");
+        fr.put("tut_s2_body", "Utilisez le pinceau, la gomme et les couleurs dans la barre latérale.\nImportez des images ou PDF et enregistrez en PNG, JPG ou PDF.");
+        fr.put("tut_s3_bubble", "Attention à la longueur ! 📝");
+        fr.put("tut_s3_title", "Espace d'Écriture");
+        fr.put("tut_s3_body", "Écrivez et ouvrez des fichiers .txt facilement.\nAu-delà de 1 000 000 de caractères, le Mode Récupération s'active.");
+        fr.put("tut_s4_bubble", "Ronrons de sécurité ! 🔐");
+        fr.put("tut_s4_title", "Profils et Mots de passe");
+        fr.put("tut_s4_body", "Dans les Paramètres, gérez plusieurs utilisateurs, activez/désactivez les profils\net protégez-les par mot de passe (hash SHA-256).");
+        fr.put("tut_s5_bubble", "Toujours à vos côtés ! ⚠");
+        fr.put("tut_s5_title", "Mode Récupération (F8)");
+        fr.put("tut_s5_body", "En cas de problème ou d'oubli du mot de passe, appuyez sur F8\ndepuis n'importe quel écran pour ouvrir la console de récupération.");
         DICT.put("fr", fr);
+
         ExtraLanguages.load(DICT);
     }
+
+    public static String t(String key) {
+        Map<String, String> langMap = DICT.get(currentLang);
+        if (langMap != null && langMap.containsKey(key)) {
+            return langMap.get(key);
+        }
+        Map<String, String> enMap = DICT.get("en");
+        if (enMap != null && enMap.containsKey(key)) {
+            return enMap.get(key);
+        }
+        return key;
+    }
+
+    public static String getLanguage() {
+        return currentLang;
+    }
+
+    public static void setLanguage(String code) {
+        if (code == null) return;
+        String clean = code.trim().toLowerCase(Locale.ROOT);
+        if (DICT.containsKey(clean)) {
+            currentLang = clean;
+            prefs.put(KEY_LANG, clean);
+        }
+    }
+
+    public static String getLanguageName(String code) {
+        if (code == null) return "English";
+        return switch (code.toLowerCase(Locale.ROOT)) {
+            case "it" -> "Italiano";
+            case "es" -> "Español";
+            case "fr" -> "Français";
+            case "de" -> "Deutsch";
+            case "pt" -> "Português";
+            case "ja" -> "日本語";
+            case "ko" -> "한국어";
+            default -> "English";
+        };
+    }
+
+    public static String getLanguageCode(String name) {
+        if (name == null) return "en";
+        return switch (name.trim()) {
+            case "Italiano" -> "it";
+            case "Español" -> "es";
+            case "Français" -> "fr";
+            case "Deutsch" -> "de";
+            case "Português" -> "pt";
+            case "日本語" -> "ja";
+            case "한국어" -> "ko";
+            default -> "en";
+        };
+    }
+
     public static boolean isFirstRun() {
         return !prefs.getBoolean(KEY_FIRST_RUN, false);
     }
+
     public static void completeFirstRun() {
         prefs.putBoolean(KEY_FIRST_RUN, true);
     }
+
     public static void resetApp() {
-        try {
-            prefs.clear();
-            prefs.flush();
-        } catch (Exception ignored) {
-        }
-    }
-    public static String getLanguage() {
-        return prefs.get(KEY_LANG, "en");
-    }
-    public static void setLanguage(String langCode) {
-        prefs.put(KEY_LANG, langCode);
-    }
-    public static String getLanguageName(String code) {
-        switch (code) {
-            case "it": return "Italiano";
-            case "es": return "Español";
-            case "fr": return "Français";
-            case "de": return "Deutsch";
-            case "pt": return "Português";
-            case "ja": return "日本語";
-            case "ko": return "한국어";
-            default: return "English";
-        }
-    }
-    public static String getLanguageCode(String name) {
-        switch (name) {
-            case "Italiano": return "it";
-            case "Español": return "es";
-            case "Français": return "fr";
-            case "Deutsch": return "de";
-            case "Português": return "pt";
-            case "日本語": return "ja";
-            case "한국어": return "ko";
-            default: return "en";
-        }
-    }
-    public static String t(String key) {
-        try {
-            String lang = getLanguage();
-            Map<String, String> map = DICT.getOrDefault(lang, DICT.get("en"));
-            if (map != null && map.containsKey(key)) {
-                return map.get(key);
-            }
-            Map<String, String> fallback = DICT.get("en");
-            return fallback != null ? fallback.getOrDefault(key, key) : key;
-        } catch (Exception e) {
-            Map<String, String> fallback = DICT.get("en");
-            return fallback != null ? fallback.getOrDefault(key, key) : key;
-        }
+        prefs.remove(KEY_FIRST_RUN);
+        prefs.remove(KEY_LANG);
+        prefs.remove(SettingsView.KEY_DEV_MODE);
+        currentLang = "en";
     }
 }

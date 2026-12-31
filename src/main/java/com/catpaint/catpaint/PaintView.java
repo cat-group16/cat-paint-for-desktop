@@ -25,19 +25,31 @@ public class PaintView extends BorderPane {
     public PaintView(MainApp app) {
         this.app = app;
         getStyleClass().add("canvas-workspace");
+        setStyle("-fx-background-color: #0B1120;");
+
         drawingCanvas = new DrawingCanvas(800, 540);
         boolean xmasEnabled = prefs.getBoolean(SettingsView.KEY_XMAS_MODE, true);
 
         BorderPane header = new BorderPane();
         header.getStyleClass().add("studio-header");
+        header.setStyle(
+                "-fx-background-color: #1E293B;" +
+                        "-fx-padding: 10px 20px;" +
+                        "-fx-border-color: rgba(255, 255, 255, 0.08);" +
+                        "-fx-border-width: 0 0 1 0;"
+        );
 
-        HBox leftHeader = new HBox(12, createHeaderButton(LanguageManager.t("back_menu"), e -> app.showMenuView()), new Label(xmasEnabled ? "🎄 Cat Paint Xmas Studio" : "🎨 Cat Paint Studio"));
+        Label studioTitle = new Label(xmasEnabled ? "🎄 Cat Paint Xmas Studio" : "🎨 Cat Paint Studio");
+        studioTitle.setStyle("-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #F8FAFC;");
+
+        HBox leftHeader = new HBox(12, createHeaderButton(LanguageManager.t("back_menu"), e -> app.showMenuView()), studioTitle);
         leftHeader.setAlignment(Pos.CENTER_LEFT);
-        leftHeader.getChildren().get(1).setStyle("-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #F8FAFC;");
 
         MenuButton btnSave = new MenuButton(LanguageManager.t("save"));
         btnSave.getStyleClass().add("export-menu-btn");
+        btnSave.setStyle("-fx-background-color: #0F172A; -fx-text-fill: #F8FAFC; -fx-border-color: rgba(255, 255, 255, 0.12); -fx-border-radius: 12px; -fx-background-radius: 12px;");
         btnSave.setMinWidth(Region.USE_PREF_SIZE);
+
         MenuItem savePng = new MenuItem("PNG");
         savePng.setOnAction(e -> FileManager.saveDrawing(app.getPrimaryStage(), drawingCanvas, "png"));
         MenuItem saveJpg = new MenuItem("JPG");
@@ -66,15 +78,18 @@ public class PaintView extends BorderPane {
         VBox leftDock = new VBox(10);
         leftDock.setPrefWidth(160);
         leftDock.getStyleClass().add("studio-dock");
+        leftDock.setStyle("-fx-background-color: #1E293B; -fx-background-radius: 18px; -fx-padding: 14px; -fx-border-color: rgba(255, 255, 255, 0.08); -fx-border-radius: 18px;");
 
         Label toolsHeader = new Label(LanguageManager.t("tools"));
         toolsHeader.getStyleClass().add("panel-section-title");
+        toolsHeader.setStyle("-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #94A3B8;");
 
         btnBrush = createDockButton(LanguageManager.t("brush"), e -> activateBrush());
         btnEraser = createDockButton(LanguageManager.t("eraser"), e -> activateEraser());
 
         Label importHeader = new Label(LanguageManager.t("insert"));
         importHeader.getStyleClass().add("panel-section-title");
+        importHeader.setStyle("-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #94A3B8;");
         VBox.setMargin(importHeader, new Insets(10, 0, 0, 0));
 
         Button btnImage = createDockButton(LanguageManager.t("image"), e -> FileManager.loadImage(app.getPrimaryStage(), drawingCanvas));
@@ -85,6 +100,7 @@ public class PaintView extends BorderPane {
         if (xmasEnabled) {
             Label xmasHeader = new Label("TIMBRI NATALE");
             xmasHeader.getStyleClass().add("panel-section-title");
+            xmasHeader.setStyle("-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #94A3B8;");
             VBox.setMargin(xmasHeader, new Insets(10, 0, 0, 0));
             HBox stamps = new HBox(6,
                     createHeaderButton("🎄", e -> drawingCanvas.drawText("🎄")),
@@ -99,11 +115,13 @@ public class PaintView extends BorderPane {
 
         Button btnExit = new Button(LanguageManager.t("menu_exit"));
         btnExit.getStyleClass().add("btn-exit-small");
+        btnExit.setStyle("-fx-background-color: rgba(239, 68, 68, 0.22); -fx-text-fill: #FCA5A5; -fx-border-color: rgba(239, 68, 68, 0.45); -fx-border-radius: 10px; -fx-background-radius: 10px;");
         btnExit.setMaxWidth(Double.MAX_VALUE);
         btnExit.setOnAction(e -> confirmExit());
 
         leftDock.getChildren().addAll(dockSpacer, btnExit);
         VBox leftWrapper = new VBox(leftDock);
+        leftWrapper.setStyle("-fx-background-color: #0B1120;");
         VBox.setVgrow(leftDock, Priority.ALWAYS);
         leftWrapper.setPadding(new Insets(16, 0, 16, 16));
         setLeft(leftWrapper);
@@ -112,15 +130,18 @@ public class PaintView extends BorderPane {
         paperFrame.setMaxSize(800, 540);
         paperFrame.getStyleClass().add("canvas-paper");
         StackPane centerWorkspace = new StackPane(paperFrame);
+        centerWorkspace.setStyle("-fx-background-color: #0B1120;");
         centerWorkspace.setPadding(new Insets(16));
         setCenter(centerWorkspace);
 
         VBox rightDock = new VBox(14);
         rightDock.setPrefWidth(195);
         rightDock.getStyleClass().add("studio-dock");
+        rightDock.setStyle("-fx-background-color: #1E293B; -fx-background-radius: 18px; -fx-padding: 14px; -fx-border-color: rgba(255, 255, 255, 0.08); -fx-border-radius: 18px;");
 
         Label brushHeader = new Label(LanguageManager.t("stroke_size"));
         brushHeader.getStyleClass().add("panel-section-title");
+        brushHeader.setStyle("-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #94A3B8;");
 
         StackPane previewBox = new StackPane();
         previewBox.setPrefHeight(54);
@@ -129,7 +150,7 @@ public class PaintView extends BorderPane {
         previewBox.getChildren().add(brushPreviewCircle);
 
         Label sizeLabel = new Label(LanguageManager.t("thickness") + ": 6 px");
-        sizeLabel.setStyle("-fx-text-fill: #CBD5E1; -fx-font-size: 12px; -fx-font-weight: bold;");
+        sizeLabel.setStyle("-fx-text-fill: #E2E8F0; -fx-font-size: 12px; -fx-font-weight: bold;");
 
         Slider sizeSlider = new Slider(2, 42, 6);
         sizeSlider.valueProperty().addListener((obs, oldVal, newVal) -> {
@@ -141,6 +162,7 @@ public class PaintView extends BorderPane {
 
         Label colorHeader = new Label(LanguageManager.t("palette"));
         colorHeader.getStyleClass().add("panel-section-title");
+        colorHeader.setStyle("-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #94A3B8;");
 
         GridPane paletteGrid = new GridPane();
         paletteGrid.setHgap(8);
@@ -163,13 +185,15 @@ public class PaintView extends BorderPane {
 
         rightDock.getChildren().addAll(brushHeader, previewBox, sizeLabel, sizeSlider, colorHeader, paletteGrid, colorPicker);
         VBox rightWrapper = new VBox(rightDock);
+        rightWrapper.setStyle("-fx-background-color: #0B1120;");
         rightWrapper.setPadding(new Insets(16, 16, 16, 0));
         setRight(rightWrapper);
 
         boolean catEnabled = prefs.getBoolean(SettingsView.KEY_CAT_LAYOUT, true);
         Label statusLabel = new Label(catEnabled ? "🐾 Cat Paint Pro Studio • 800×540 px 🐱" : "Cat Paint Pro Studio • 800×540 px");
-        statusLabel.setStyle("-fx-text-fill: #64748B; -fx-font-size: 12px;");
+        statusLabel.setStyle("-fx-text-fill: #94A3B8; -fx-font-size: 12px;");
         HBox statusBar = new HBox(statusLabel);
+        statusBar.setStyle("-fx-background-color: #0B1120;");
         statusBar.setAlignment(Pos.CENTER);
         statusBar.setPadding(new Insets(4, 0, 8, 0));
         setBottom(statusBar);
@@ -181,19 +205,24 @@ public class PaintView extends BorderPane {
         drawingCanvas.setColor(selectedColor);
         brushPreviewCircle.setFill(selectedColor);
         btnBrush.getStyleClass().setAll("tool-btn-active");
+        btnBrush.setStyle("-fx-background-color: rgba(244, 63, 94, 0.25); -fx-text-fill: #FDA4AF; -fx-border-color: #F43F5E; -fx-border-radius: 12px; -fx-background-radius: 12px; -fx-font-weight: bold;");
         btnEraser.getStyleClass().setAll("tool-btn");
+        btnEraser.setStyle("-fx-background-color: #0F172A; -fx-text-fill: #F8FAFC; -fx-border-color: rgba(255, 255, 255, 0.08); -fx-border-radius: 12px; -fx-background-radius: 12px;");
     }
 
     private void activateEraser() {
         drawingCanvas.setEraser(true);
         brushPreviewCircle.setFill(Color.WHITE);
         btnEraser.getStyleClass().setAll("tool-btn-active");
+        btnEraser.setStyle("-fx-background-color: rgba(244, 63, 94, 0.25); -fx-text-fill: #FDA4AF; -fx-border-color: #F43F5E; -fx-border-radius: 12px; -fx-background-radius: 12px; -fx-font-weight: bold;");
         btnBrush.getStyleClass().setAll("tool-btn");
+        btnBrush.setStyle("-fx-background-color: #0F172A; -fx-text-fill: #F8FAFC; -fx-border-color: rgba(255, 255, 255, 0.08); -fx-border-radius: 12px; -fx-background-radius: 12px;");
     }
 
     private Button createHeaderButton(String text, EventHandler<ActionEvent> action) {
         Button btn = new Button(text);
         btn.getStyleClass().add("tool-btn");
+        btn.setStyle("-fx-background-color: #0F172A; -fx-text-fill: #F8FAFC; -fx-border-color: rgba(255, 255, 255, 0.08); -fx-border-radius: 12px; -fx-background-radius: 12px;");
         btn.setMinWidth(Region.USE_PREF_SIZE);
         btn.setOnAction(action);
         return btn;
@@ -202,6 +231,7 @@ public class PaintView extends BorderPane {
     private Button createDockButton(String text, EventHandler<ActionEvent> action) {
         Button btn = new Button(text);
         btn.getStyleClass().add("tool-btn");
+        btn.setStyle("-fx-background-color: #0F172A; -fx-text-fill: #F8FAFC; -fx-border-color: rgba(255, 255, 255, 0.08); -fx-border-radius: 12px; -fx-background-radius: 12px;");
         btn.setMaxWidth(Double.MAX_VALUE);
         btn.setAlignment(Pos.CENTER_LEFT);
         btn.setOnAction(action);

@@ -4,6 +4,7 @@ import javafx.application.Application;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
 import javafx.stage.Stage;
 
 import java.net.URL;
@@ -17,6 +18,8 @@ public class MainApp extends Application {
     @Override
     public void start(Stage stage) {
         this.primaryStage = stage;
+        configureFullScreen(this.primaryStage);
+
         List<String> args = getParameters().getRaw();
         boolean forceRecovery = args != null && args.contains("--recovery");
 
@@ -32,6 +35,46 @@ public class MainApp extends Application {
         }
     }
 
+    private void configureFullScreen(Stage stage) {
+        stage.setFullScreen(true);
+        stage.setFullScreenExitHint(LanguageManager.t("fullscreen_hint"));
+    }
+
+    private void attachSceneShortcuts(Scene scene) {
+        scene.addEventFilter(KeyEvent.KEY_PRESSED, event -> {
+            if (event.getCode() == KeyCode.F8) {
+                showRecoveryView(LanguageManager.t("rec_reason_f8"));
+                event.consume();
+            } else if (event.getCode() == KeyCode.F11) {
+                primaryStage.setFullScreen(!primaryStage.isFullScreen());
+                event.consume();
+            }
+        });
+    }
+
+    private void ensureThemeApplied(Scene scene) {
+        if (scene == null) return;
+        URL cssUrl = getClass().getResource("/modern-theme.css");
+        if (cssUrl == null) {
+            throw new RuntimeException("File /modern-theme.css non trovato!");
+        }
+        String externalForm = cssUrl.toExternalForm();
+        if (!scene.getStylesheets().contains(externalForm)) {
+            scene.getStylesheets().clear();
+            scene.getStylesheets().add(externalForm);
+        }
+    }
+
+    private void setRootWithTheme(Parent root) {
+        if (mainScene == null) {
+            mainScene = new Scene(root, 1240, 760);
+            attachSceneShortcuts(mainScene);
+        } else {
+            mainScene.setRoot(root);
+        }
+        ensureThemeApplied(mainScene);
+    }
+
     public void startNormalApp() {
         Parent initialRoot;
         String activeUser = UserManager.getActiveUser();
@@ -43,28 +86,11 @@ public class MainApp extends Application {
             initialRoot = new MenuView(this);
         }
 
-        if (mainScene == null) {
-            mainScene = new Scene(initialRoot, 1240, 760);
-        } else {
-            mainScene.setRoot(initialRoot);
-        }
-
-        mainScene.getStylesheets().clear();
-        URL cssUrl = getClass().getResource("/modern-theme.css");
-        if (cssUrl != null) {
-            mainScene.getStylesheets().add(cssUrl.toExternalForm());
-        } else {
-            throw new RuntimeException("File /modern-theme.css non trovato!");
-        }
-
-        mainScene.setOnKeyPressed(event -> {
-            if (event.getCode() == KeyCode.F8) {
-                showRecoveryView(LanguageManager.t("rec_reason_f8"));
-            }
-        });
+        setRootWithTheme(initialRoot);
 
         primaryStage.setTitle("Cat Paint Studio");
         primaryStage.setScene(mainScene);
+        configureFullScreen(primaryStage);
         primaryStage.show();
     }
 
@@ -72,44 +98,58 @@ public class MainApp extends Application {
         return primaryStage;
     }
 
+    public void minimizeApp() {
+        if (primaryStage != null) {
+            primaryStage.setIconified(true);
+        }
+    }
+
     public void showSetupView() {
-        mainScene.setRoot(new SetupView(this));
+        setRootWithTheme(new SetupView(this));
     }
 
     public void showLoginView() {
-        mainScene.setRoot(new LoginView(this));
+        setRootWithTheme(new LoginView(this));
     }
 
     public void showMenuView() {
-        mainScene.setRoot(new MenuView(this));
+        setRootWithTheme(new MenuView(this));
+    }
+
+    public void showTutorialView() {
+        DesktopWindowHost host = new DesktopWindowHost();
+        host.openWindow("🐱 " + LanguageManager.t("help_open_tutorial"), new TutorialView(this), 620, 560, this::showMenuView);
+        setRootWithTheme(host);
+    }
+
+    public void showHelpView() {
+        DesktopWindowHost host = new DesktopWindowHost();
+        host.openWindow(LanguageManager.t("help_title"), new HelpView(this), 700, 540, this::showMenuView);
+        setRootWithTheme(host);
     }
 
     public void showPaintView() {
-        mainScene.setRoot(new PaintView(this));
+        setRootWithTheme(new PaintView(this));
     }
 
     public void showNotesView() {
-        mainScene.setRoot(new NotesView(this));
+        setRootWithTheme(new NotesView(this));
     }
 
     public void showSettingsView() {
-        mainScene.setRoot(new SettingsView(this));
+        setRootWithTheme(new SettingsView(this));
     }
 
     public void showTerminalView() {
-        mainScene.setRoot(new TerminalView(this));
+        setRootWithTheme(new TerminalView(this));
     }
 
     public void showRecoveryView(String bootReason) {
         TerminalView recoveryTerminal = new TerminalView(this, true, bootReason);
-        if (mainScene == null) {
-            mainScene = new Scene(recoveryTerminal, 1240, 760);
-        } else {
-            mainScene.getStylesheets().clear();
-            mainScene.setRoot(recoveryTerminal);
-        }
+        setRootWithTheme(recoveryTerminal);
         primaryStage.setTitle("Cat Paint Studio - [RECOVERY MODE]");
         primaryStage.setScene(mainScene);
+        configureFullScreen(primaryStage);
         primaryStage.show();
     }
 

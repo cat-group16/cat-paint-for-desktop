@@ -24,18 +24,34 @@ public class NotesView extends BorderPane {
     public NotesView(MainApp app) {
         this.app = app;
         getStyleClass().add("canvas-workspace");
+        setStyle("-fx-background-color: #0B1120;");
 
         textArea = new TextArea();
         textArea.setPromptText("Inizia a scrivere qui il tuo testo...");
         textArea.setWrapText(true);
         textArea.getStyleClass().add("notes-area");
-        textArea.setStyle("-fx-font-size: 16px;");
+        textArea.setStyle(
+                "-fx-control-inner-background: #0F172A;" +
+                        "-fx-text-fill: #F8FAFC;" +
+                        "-fx-prompt-text-fill: #94A3B8;" +
+                        "-fx-font-size: 16px;" +
+                        "-fx-background-radius: 12px;" +
+                        "-fx-border-color: rgba(255, 255, 255, 0.10);" +
+                        "-fx-border-radius: 12px;"
+        );
 
         BorderPane header = new BorderPane();
         header.getStyleClass().add("studio-header");
+        header.setStyle(
+                "-fx-background-color: #1E293B;" +
+                        "-fx-padding: 10px 20px;" +
+                        "-fx-border-color: rgba(255, 255, 255, 0.08);" +
+                        "-fx-border-width: 0 0 1 0;"
+        );
 
         Button btnMenu = new Button("← Menu");
         btnMenu.getStyleClass().add("tool-btn");
+        btnMenu.setStyle("-fx-background-color: #0F172A; -fx-text-fill: #F8FAFC; -fx-border-color: rgba(255, 255, 255, 0.08); -fx-border-radius: 12px; -fx-background-radius: 12px;");
         btnMenu.setOnAction(e -> app.showMenuView());
 
         Label title = new Label("📝 Cat Notes Studio");
@@ -46,23 +62,35 @@ public class NotesView extends BorderPane {
 
         Button btnOpen = new Button("📂 Apri .txt");
         btnOpen.getStyleClass().add("tool-btn");
+        btnOpen.setStyle("-fx-background-color: #0F172A; -fx-text-fill: #F8FAFC; -fx-border-color: rgba(255, 255, 255, 0.08); -fx-border-radius: 12px; -fx-background-radius: 12px;");
         btnOpen.setOnAction(e -> openTextFile());
 
         Button btnSave = new Button("💾 Salva .txt");
         btnSave.getStyleClass().add("tool-btn");
+        btnSave.setStyle("-fx-background-color: #0F172A; -fx-text-fill: #F8FAFC; -fx-border-color: rgba(255, 255, 255, 0.08); -fx-border-radius: 12px; -fx-background-radius: 12px;");
         btnSave.setOnAction(e -> ImageSaver.saveText(app.getPrimaryStage(), textArea.getText()));
 
         Button btnClear = new Button("🗑 Pulisci");
         btnClear.getStyleClass().add("tool-btn");
+        btnClear.setStyle("-fx-background-color: #0F172A; -fx-text-fill: #F8FAFC; -fx-border-color: rgba(255, 255, 255, 0.08); -fx-border-radius: 12px; -fx-background-radius: 12px;");
         btnClear.setOnAction(e -> textArea.clear());
 
         ComboBox<String> fontSizeBox = new ComboBox<>();
         fontSizeBox.getItems().addAll("14px", "16px", "20px", "24px", "30px");
         fontSizeBox.setValue("16px");
-        fontSizeBox.setOnAction(e -> textArea.setStyle("-fx-font-size: " + fontSizeBox.getValue() + ";"));
+        fontSizeBox.setOnAction(e -> textArea.setStyle(
+                "-fx-control-inner-background: #0F172A;" +
+                        "-fx-text-fill: #F8FAFC;" +
+                        "-fx-prompt-text-fill: #94A3B8;" +
+                        "-fx-font-size: " + fontSizeBox.getValue() + ";" +
+                        "-fx-background-radius: 12px;" +
+                        "-fx-border-color: rgba(255, 255, 255, 0.10);" +
+                        "-fx-border-radius: 12px;"
+        ));
 
         Button btnExit = new Button("✕ Esci");
         btnExit.getStyleClass().add("btn-exit-small");
+        btnExit.setStyle("-fx-background-color: rgba(239, 68, 68, 0.22); -fx-text-fill: #FCA5A5; -fx-border-color: rgba(239, 68, 68, 0.45); -fx-border-radius: 10px; -fx-background-radius: 10px;");
         btnExit.setOnAction(e -> confirmExit());
 
         HBox rightHeader = new HBox(10, fontSizeBox, btnOpen, btnSave, btnClear, btnExit);
@@ -73,13 +101,14 @@ public class NotesView extends BorderPane {
         setTop(header);
 
         VBox editorWrapper = new VBox(textArea);
+        editorWrapper.setStyle("-fx-background-color: #0B1120;");
         VBox.setVgrow(textArea, Priority.ALWAYS);
         editorWrapper.setPadding(new Insets(20, 60, 12, 60));
         setCenter(editorWrapper);
 
         boolean catEnabled = prefs.getBoolean(SettingsView.KEY_CAT_LAYOUT, true);
         Label statusLabel = new Label((catEnabled ? "🐾 " : "") + "0 caratteri • 0 parole");
-        statusLabel.setStyle("-fx-text-fill: #64748B; -fx-font-size: 12px;");
+        statusLabel.setStyle("-fx-text-fill: #94A3B8; -fx-font-size: 12px;");
 
         textArea.textProperty().addListener((obs, oldText, newText) -> {
             if (recoveryTriggered || newText == null) return;
@@ -93,6 +122,7 @@ public class NotesView extends BorderPane {
         });
 
         HBox statusBar = new HBox(statusLabel);
+        statusBar.setStyle("-fx-background-color: #0B1120;");
         statusBar.setAlignment(Pos.CENTER);
         statusBar.setPadding(new Insets(4, 0, 10, 0));
         setBottom(statusBar);

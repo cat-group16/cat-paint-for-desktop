@@ -29,7 +29,7 @@ public class SetupView extends StackPane {
 
         ComboBox<String> langSelector = new ComboBox<>();
         langSelector.getItems().addAll("English", "Italiano", "Español", "Français", "Deutsch", "Português", "日本語", "한국어");
-        langSelector.setValue("English");
+        langSelector.setValue(LanguageManager.getLanguageName(LanguageManager.getLanguage()));
         langSelector.setMaxWidth(280);
         langSelector.setStyle("-fx-font-size: 15px; -fx-padding: 6px;");
 
@@ -63,6 +63,7 @@ public class SetupView extends StackPane {
         });
 
         btnContinue.setOnAction(e -> {
+            LanguageManager.setLanguage(LanguageManager.getLanguageCode(langSelector.getValue()));
             String username = userField.getText();
             String password = passField.getText();
             if (username == null || username.trim().isEmpty()) {
@@ -70,13 +71,13 @@ public class SetupView extends StackPane {
                 userField.requestFocus();
                 return;
             }
-            if (!UserManager.addUser(username, password, false)) {
+            if (!UserManager.addUser(username, password, true)) {
                 errorLabel.setText(LanguageManager.t("users_invalid_err"));
                 userField.requestFocus();
                 return;
             }
             LanguageManager.completeFirstRun();
-            app.showMenuView();
+            app.showTutorialView();
         });
 
         card.getChildren().addAll(logo, title, subtitle, langSelector, userSetupLabel, userField, passField, errorLabel, btnContinue);

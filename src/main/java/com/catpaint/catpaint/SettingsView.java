@@ -22,22 +22,27 @@ public class SettingsView extends VBox {
         setPadding(new Insets(28, 60, 28, 60));
         setAlignment(Pos.TOP_LEFT);
         getStyleClass().add("menu-container");
+        setStyle("-fx-background-color: linear-gradient(to bottom right, #0F172A, #1E1B4B);");
 
         Button btnBack = new Button(LanguageManager.t("back_menu"));
         btnBack.getStyleClass().add("tool-btn");
+        btnBack.setStyle("-fx-text-fill: #F8FAFC; -fx-background-color: #0F172A;");
         btnBack.setOnAction(e -> app.showMenuView());
 
         Label title = new Label(LanguageManager.t("settings_title"));
         title.getStyleClass().add("app-title");
+        title.setStyle("-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #F8FAFC;");
 
         VBox infoCard = new VBox(12);
         infoCard.getStyleClass().add("settings-card");
+        infoCard.setStyle("-fx-background-color: #1E293B; -fx-background-radius: 18px; -fx-padding: 24px;");
         infoCard.setMaxWidth(680);
 
         Label versionLabel = new Label("Cat Paint Studio • Versione " + UpdateChecker.CURRENT_VERSION + " Desktop");
         versionLabel.setStyle("-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #F8FAFC; -fx-cursor: hand;");
         Label hintLabel = new Label("Clicca 7 volte sul titolo sopra per le opzioni sviluppatore");
         hintLabel.getStyleClass().add("app-subtitle");
+        hintLabel.setStyle("-fx-font-size: 13px; -fx-text-fill: #94A3B8;");
 
         Label langLabel = new Label(LanguageManager.t("lang_label"));
         langLabel.setStyle("-fx-text-fill: #E2E8F0; -fx-font-size: 14px; -fx-font-weight: bold;");
@@ -56,10 +61,12 @@ public class SettingsView extends VBox {
 
         CheckBox switchXmas = new CheckBox("Decorazioni di Natale (Neve, Luci e Timbri) 🎄🎁");
         switchXmas.setSelected(prefs.getBoolean(KEY_XMAS_MODE, true));
+        switchXmas.setStyle("-fx-text-fill: #E2E8F0;");
         switchXmas.setOnAction(e -> prefs.putBoolean(KEY_XMAS_MODE, switchXmas.isSelected()));
 
         Button btnCheckUpdate = new Button(LanguageManager.t("check_update"));
         btnCheckUpdate.getStyleClass().add("tool-btn");
+        btnCheckUpdate.setStyle("-fx-text-fill: #F8FAFC; -fx-background-color: #0F172A;");
         btnCheckUpdate.setOnAction(e -> UpdateChecker.checkForUpdates(true));
 
         Button btnReset = new Button(LanguageManager.t("reset_btn"));
@@ -84,6 +91,7 @@ public class SettingsView extends VBox {
 
         VBox usersCard = new VBox(12);
         usersCard.getStyleClass().add("settings-card");
+        usersCard.setStyle("-fx-background-color: #1E293B; -fx-background-radius: 18px; -fx-padding: 24px;");
         usersCard.setMaxWidth(680);
 
         Label usersTitle = new Label(LanguageManager.t("users_title"));
@@ -96,6 +104,7 @@ public class SettingsView extends VBox {
         }
 
         CheckBox checkUserEnabled = new CheckBox(LanguageManager.t("users_enable_toggle"));
+        checkUserEnabled.setStyle("-fx-text-fill: #E2E8F0;");
         if (usersCombo.getValue() != null) {
             checkUserEnabled.setSelected(UserManager.isUserEnabled(usersCombo.getValue()));
         }
@@ -117,6 +126,7 @@ public class SettingsView extends VBox {
 
         Button btnSwitchUser = new Button(LanguageManager.t("users_switch_btn"));
         btnSwitchUser.getStyleClass().add("tool-btn");
+        btnSwitchUser.setStyle("-fx-text-fill: #F8FAFC; -fx-background-color: #0F172A;");
         btnSwitchUser.setOnAction(e -> {
             String target = usersCombo.getValue();
             if (target == null || !UserManager.isUserEnabled(target)) return;
@@ -133,6 +143,7 @@ public class SettingsView extends VBox {
 
         Button btnChangePass = new Button(LanguageManager.t("users_change_pass_btn"));
         btnChangePass.getStyleClass().add("tool-btn");
+        btnChangePass.setStyle("-fx-text-fill: #F8FAFC; -fx-background-color: #0F172A;");
         btnChangePass.setOnAction(e -> {
             String target = usersCombo.getValue();
             if (target == null) return;
@@ -193,6 +204,7 @@ public class SettingsView extends VBox {
 
         VBox devCard = new VBox(12);
         devCard.getStyleClass().add("settings-card");
+        devCard.setStyle("-fx-background-color: #1E293B; -fx-background-radius: 18px; -fx-padding: 24px;");
         devCard.setMaxWidth(680);
 
         Label devTitle = new Label("🐱 Opzioni Sviluppatore");
@@ -200,6 +212,7 @@ public class SettingsView extends VBox {
 
         CheckBox switchCatLayout = new CheckBox("Mostra decorazioni gatto nella barra di stato 🐾");
         switchCatLayout.setSelected(prefs.getBoolean(KEY_CAT_LAYOUT, true));
+        switchCatLayout.setStyle("-fx-text-fill: #E2E8F0;");
         switchCatLayout.setOnAction(e -> prefs.putBoolean(KEY_CAT_LAYOUT, switchCatLayout.isSelected()));
 
         Button btnOpenTerminal = new Button(LanguageManager.t("open_term"));
@@ -208,6 +221,7 @@ public class SettingsView extends VBox {
 
         Button btnDisableDev = new Button("Disattiva modalità sviluppatore");
         btnDisableDev.getStyleClass().add("tool-btn");
+        btnDisableDev.setStyle("-fx-text-fill: #F8FAFC; -fx-background-color: #0F172A;");
         btnDisableDev.setOnAction(e -> {
             prefs.putBoolean(KEY_DEV_MODE, false);
             devClickCount = 0;
@@ -233,10 +247,12 @@ public class SettingsView extends VBox {
                 showInfoAlert("Ora sei uno sviluppatore! 🐱");
             }
         });
+
         getChildren().addAll(btnBack, title, infoCard, usersCard, devCard);
     }
+
     private void askAndSetNewPassword(String username) {
-        var dialog = new Dialog();
+        var dialog = new Dialog<String>();
         dialog.setTitle(LanguageManager.t("users_change_pass_btn"));
         dialog.setHeaderText(LanguageManager.t("users_pass_new_hdr") + " " + username);
         ButtonType saveBtnType = new ButtonType(LanguageManager.t("users_pass_confirm_btn"), ButtonBar.ButtonData.OK_DONE);
@@ -249,15 +265,16 @@ public class SettingsView extends VBox {
         dialog.setResultConverter(dialogButton -> dialogButton == saveBtnType ? pf.getText() : null);
         var result = dialog.showAndWait();
         if (result.isPresent()) {
-            String newPass = String.valueOf(result.get());
+            String newPass = result.get();
             UserManager.setPassword(username, newPass);
             showInfoAlert(newPass.isEmpty()
                     ? LanguageManager.t("users_pass_removed_ok")
                     : LanguageManager.t("users_pass_updated_ok"));
         }
     }
+
     private boolean askAndVerifyPassword(String username, String headerText) {
-        var dialog = new Dialog();
+        var dialog = new Dialog<String>();
         dialog.setTitle(LanguageManager.t("users_pass_dialog_title"));
         dialog.setHeaderText(headerText);
         ButtonType loginBtnType = new ButtonType(LanguageManager.t("users_pass_confirm_btn"), ButtonBar.ButtonData.OK_DONE);
@@ -270,7 +287,7 @@ public class SettingsView extends VBox {
         dialog.setResultConverter(dialogButton -> dialogButton == loginBtnType ? pf.getText() : null);
         var result = dialog.showAndWait();
         if (result.isPresent()) {
-            if (UserManager.checkPassword(username, String.valueOf(result.get()))) {
+            if (UserManager.checkPassword(username, result.get())) {
                 return true;
             } else {
                 showInfoAlert(LanguageManager.t("login_wrong_pass"));
@@ -278,6 +295,7 @@ public class SettingsView extends VBox {
         }
         return false;
     }
+
     private void showInfoAlert(String message) {
         Alert alert = new Alert(Alert.AlertType.INFORMATION, message);
         alert.setHeaderText(null);
