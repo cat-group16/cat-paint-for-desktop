@@ -4,12 +4,14 @@ import javafx.animation.KeyFrame;
 import javafx.animation.KeyValue;
 import javafx.animation.Timeline;
 import javafx.application.Platform;
+import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.control.ProgressBar;
-import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.HBox;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
@@ -17,6 +19,7 @@ import javafx.stage.Stage;
 import javafx.stage.StageStyle;
 import javafx.util.Duration;
 
+import java.io.InputStream;
 import java.net.URL;
 
 public class SplashOverlay {
@@ -27,45 +30,53 @@ public class SplashOverlay {
     private Timeline progressTimeline;
 
     public SplashOverlay(URL stylesheetUrl) {
-        this(stylesheetUrl, "Cat Paint Studio", "JavaFX Dark Edition", "CPS");
+        this(stylesheetUrl, "/splash-screen.jpg");
     }
 
-    public SplashOverlay(URL stylesheetUrl, String appName, String editionText, String badgeCode) {
+    public SplashOverlay(URL stylesheetUrl, String imageResourcePath) {
         splashStage = new Stage(StageStyle.TRANSPARENT);
 
-        Label badgeLabel = new Label(badgeCode);
-        badgeLabel.getStyleClass().add("splash-badge-text");
+        double width = 640;
+        double height = 360;
 
-        StackPane badgeBox = new StackPane(badgeLabel);
-        badgeBox.getStyleClass().add("splash-badge");
+        StackPane root = new StackPane();
+        root.setPrefSize(width, height);
+        root.setMinSize(width, height);
+        root.setMaxSize(width, height);
+        root.getStyleClass().add("splash-frame");
+        root.setStyle("-fx-background-color: #0F172A;");
 
-        Label titleLabel = new Label(appName);
-        titleLabel.getStyleClass().add("splash-title");
-
-        Label subtitleLabel = new Label(editionText);
-        subtitleLabel.getStyleClass().add("splash-subtitle");
-
-        VBox titleBox = new VBox(2, titleLabel, subtitleLabel);
-        titleBox.setAlignment(Pos.CENTER_LEFT);
-
-        HBox header = new HBox(14, badgeBox, titleBox);
-        header.setAlignment(Pos.CENTER_LEFT);
+        InputStream imgStream = getClass().getResourceAsStream(imageResourcePath);
+        if (imgStream != null) {
+            Image splashImage = new Image(imgStream);
+            ImageView imageView = new ImageView(splashImage);
+            imageView.setFitWidth(width);
+            imageView.setFitHeight(height);
+            imageView.setPreserveRatio(false);
+            root.getChildren().add(imageView);
+        }
 
         statusLabel = new Label("Inizializzazione ambiente...");
         statusLabel.getStyleClass().add("splash-status");
+        statusLabel.setStyle("-fx-text-fill: #F8FAFC; -fx-font-size: 12px; -fx-font-weight: bold;");
 
         progressBar = new ProgressBar(0.0);
         progressBar.setMaxWidth(Double.MAX_VALUE);
+        progressBar.setPrefHeight(10);
         progressBar.getStyleClass().add("splash-progress");
 
-        VBox bottomBox = new VBox(0, statusLabel, progressBar);
+        VBox bottomOverlay = new VBox(6, statusLabel, progressBar);
+        bottomOverlay.setAlignment(Pos.CENTER_LEFT);
+        bottomOverlay.setFillWidth(true);
+        bottomOverlay.setMaxWidth(Double.MAX_VALUE);
+        bottomOverlay.setMaxHeight(Region.USE_PREF_SIZE);
+        bottomOverlay.setPadding(new Insets(10, 24, 14, 24));
+        bottomOverlay.setStyle("-fx-background-color: rgba(15, 23, 42, 0.85);");
 
-        BorderPane root = new BorderPane();
-        root.setTop(header);
-        root.setBottom(bottomBox);
-        root.getStyleClass().add("splash-frame");
+        StackPane.setAlignment(bottomOverlay, Pos.BOTTOM_CENTER);
+        root.getChildren().add(bottomOverlay);
 
-        Scene scene = new Scene(root, 450, 175);
+        Scene scene = new Scene(root, width, height);
         scene.setFill(Color.TRANSPARENT);
         if (stylesheetUrl != null) {
             scene.getStylesheets().add(stylesheetUrl.toExternalForm());

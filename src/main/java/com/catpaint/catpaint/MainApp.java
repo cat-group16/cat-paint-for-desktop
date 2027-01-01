@@ -38,25 +38,25 @@ public class MainApp extends Application {
                 splash.updateProgress("Caricamento strumenti di disegno e note...", 0.65);
                 Thread.sleep(700);
 
-                splash.updateProgress("Preparazione interfaccia principale...", 0.88);
+                splash.updateProgress("Preparazione schermata di accesso...", 0.88);
                 Thread.sleep(550);
 
                 splash.updateProgress("Pronto!", 1.0);
                 Thread.sleep(450);
 
-                return new MenuView(MainApp.this);
+                return new LoginView(MainApp.this);
             }
         };
 
         startupTask.setOnSucceeded(e -> {
             Parent initialRoot = startupTask.getValue();
-            Stage mainStage = createViewStage(initialRoot, "Cat Paint Studio", 1280, 800);
+            Stage mainStage = createViewStage(initialRoot, "Cat Paint Studio - Login", 1280, 800);
             splash.closeAndShow(mainStage);
             applyWindowMode(mainStage);
         });
 
         startupTask.setOnFailed(e -> {
-            Stage mainStage = createViewStage(new MenuView(this), "Cat Paint Studio", 1280, 800);
+            Stage mainStage = createViewStage(new LoginView(this), "Cat Paint Studio - Login", 1280, 800);
             splash.closeAndShow(mainStage);
             applyWindowMode(mainStage);
         });
