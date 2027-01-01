@@ -14,6 +14,46 @@ public class SettingsView extends VBox {
     public static final String KEY_CAT_LAYOUT = "cat_layout_enabled";
     public static final String KEY_XMAS_MODE = "christmas_mode_enabled";
 
+    private static final String DARK_BTN_STYLE =
+            "-fx-background-color: #0F172A;" +
+                    "-fx-text-fill: #F8FAFC;" +
+                    "-fx-font-size: 13px;" +
+                    "-fx-font-weight: 600;" +
+                    "-fx-padding: 8px 14px;" +
+                    "-fx-background-radius: 12px;" +
+                    "-fx-border-color: rgba(255, 255, 255, 0.14);" +
+                    "-fx-border-radius: 12px;" +
+                    "-fx-cursor: hand;";
+
+    private static final String ACCENT_BTN_STYLE =
+            "-fx-background-color: rgba(56, 189, 248, 0.22);" +
+                    "-fx-text-fill: #E0F2FE;" +
+                    "-fx-font-size: 13px;" +
+                    "-fx-font-weight: bold;" +
+                    "-fx-padding: 8px 14px;" +
+                    "-fx-background-radius: 12px;" +
+                    "-fx-border-color: rgba(56, 189, 248, 0.55);" +
+                    "-fx-border-radius: 12px;" +
+                    "-fx-cursor: hand;";
+
+    private static final String DANGER_BTN_STYLE =
+            "-fx-background-color: rgba(239, 68, 68, 0.24);" +
+                    "-fx-text-fill: #FCA5A5;" +
+                    "-fx-font-size: 13px;" +
+                    "-fx-font-weight: bold;" +
+                    "-fx-padding: 8px 14px;" +
+                    "-fx-background-radius: 12px;" +
+                    "-fx-border-color: rgba(239, 68, 68, 0.50);" +
+                    "-fx-border-radius: 12px;" +
+                    "-fx-cursor: hand;";
+
+    private static final String DARK_COMBO_STYLE =
+            "-fx-background-color: #0F172A;" +
+                    "-fx-mark-color: #F8FAFC;" +
+                    "-fx-border-color: rgba(255, 255, 255, 0.14);" +
+                    "-fx-border-radius: 10px;" +
+                    "-fx-background-radius: 10px;";
+
     private final Preferences prefs = Preferences.userNodeForPackage(MainApp.class);
     private int devClickCount = 0;
 
@@ -26,7 +66,7 @@ public class SettingsView extends VBox {
 
         Button btnBack = new Button(LanguageManager.t("back_menu"));
         btnBack.getStyleClass().add("tool-btn");
-        btnBack.setStyle("-fx-text-fill: #F8FAFC; -fx-background-color: #0F172A;");
+        btnBack.setStyle(DARK_BTN_STYLE);
         btnBack.setOnAction(e -> app.showMenuView());
 
         Label title = new Label(LanguageManager.t("settings_title"));
@@ -35,7 +75,7 @@ public class SettingsView extends VBox {
 
         VBox infoCard = new VBox(12);
         infoCard.getStyleClass().add("settings-card");
-        infoCard.setStyle("-fx-background-color: #1E293B; -fx-background-radius: 18px; -fx-padding: 24px;");
+        infoCard.setStyle("-fx-background-color: #1E293B; -fx-background-radius: 18px; -fx-padding: 24px; -fx-border-color: rgba(255, 255, 255, 0.08); -fx-border-radius: 18px;");
         infoCard.setMaxWidth(680);
 
         Label versionLabel = new Label("Cat Paint Studio • Versione " + UpdateChecker.CURRENT_VERSION + " Desktop");
@@ -50,6 +90,7 @@ public class SettingsView extends VBox {
         ComboBox<String> langCombo = new ComboBox<>();
         langCombo.getItems().addAll("English", "Italiano", "Español", "Français", "Deutsch", "Português", "日本語", "한국어");
         langCombo.setValue(LanguageManager.getLanguageName(LanguageManager.getLanguage()));
+        styleDarkComboBox(langCombo);
 
         langCombo.setOnAction(e -> {
             LanguageManager.setLanguage(LanguageManager.getLanguageCode(langCombo.getValue()));
@@ -66,11 +107,12 @@ public class SettingsView extends VBox {
 
         Button btnCheckUpdate = new Button(LanguageManager.t("check_update"));
         btnCheckUpdate.getStyleClass().add("tool-btn");
-        btnCheckUpdate.setStyle("-fx-text-fill: #F8FAFC; -fx-background-color: #0F172A;");
+        btnCheckUpdate.setStyle(DARK_BTN_STYLE);
         btnCheckUpdate.setOnAction(e -> UpdateChecker.checkForUpdates(true));
 
         Button btnReset = new Button(LanguageManager.t("reset_btn"));
         btnReset.getStyleClass().add("btn-exit-small");
+        btnReset.setStyle(DANGER_BTN_STYLE);
         btnReset.setOnAction(e -> {
             Alert confirm = new Alert(Alert.AlertType.CONFIRMATION);
             confirm.setTitle(LanguageManager.t("reset_title"));
@@ -91,7 +133,7 @@ public class SettingsView extends VBox {
 
         VBox usersCard = new VBox(12);
         usersCard.getStyleClass().add("settings-card");
-        usersCard.setStyle("-fx-background-color: #1E293B; -fx-background-radius: 18px; -fx-padding: 24px;");
+        usersCard.setStyle("-fx-background-color: #1E293B; -fx-background-radius: 18px; -fx-padding: 24px; -fx-border-color: rgba(255, 255, 255, 0.08); -fx-border-radius: 18px;");
         usersCard.setMaxWidth(680);
 
         Label usersTitle = new Label(LanguageManager.t("users_title"));
@@ -102,6 +144,7 @@ public class SettingsView extends VBox {
         if (UserManager.hasAnyUser()) {
             usersCombo.setValue(UserManager.getActiveUser());
         }
+        styleDarkComboBox(usersCombo);
 
         CheckBox checkUserEnabled = new CheckBox(LanguageManager.t("users_enable_toggle"));
         checkUserEnabled.setStyle("-fx-text-fill: #E2E8F0;");
@@ -126,7 +169,7 @@ public class SettingsView extends VBox {
 
         Button btnSwitchUser = new Button(LanguageManager.t("users_switch_btn"));
         btnSwitchUser.getStyleClass().add("tool-btn");
-        btnSwitchUser.setStyle("-fx-text-fill: #F8FAFC; -fx-background-color: #0F172A;");
+        btnSwitchUser.setStyle(DARK_BTN_STYLE);
         btnSwitchUser.setOnAction(e -> {
             String target = usersCombo.getValue();
             if (target == null || !UserManager.isUserEnabled(target)) return;
@@ -143,7 +186,7 @@ public class SettingsView extends VBox {
 
         Button btnChangePass = new Button(LanguageManager.t("users_change_pass_btn"));
         btnChangePass.getStyleClass().add("tool-btn");
-        btnChangePass.setStyle("-fx-text-fill: #F8FAFC; -fx-background-color: #0F172A;");
+        btnChangePass.setStyle(DARK_BTN_STYLE);
         btnChangePass.setOnAction(e -> {
             String target = usersCombo.getValue();
             if (target == null) return;
@@ -157,6 +200,7 @@ public class SettingsView extends VBox {
 
         Button btnRemoveUser = new Button(LanguageManager.t("users_remove_btn"));
         btnRemoveUser.getStyleClass().add("btn-exit-small");
+        btnRemoveUser.setStyle(DANGER_BTN_STYLE);
         btnRemoveUser.setOnAction(e -> {
             String target = usersCombo.getValue();
             if (target == null) return;
@@ -180,13 +224,16 @@ public class SettingsView extends VBox {
         TextField newUserField = new TextField();
         newUserField.setPromptText(LanguageManager.t("users_new_prompt"));
         newUserField.setPrefWidth(180);
+        newUserField.setStyle("-fx-background-color: #0F172A; -fx-text-fill: #F8FAFC; -fx-prompt-text-fill: #94A3B8; -fx-background-radius: 10px; -fx-border-color: rgba(255, 255, 255, 0.14); -fx-border-radius: 10px;");
 
         PasswordField newPassField = new PasswordField();
         newPassField.setPromptText(LanguageManager.t("users_pass_prompt"));
         newPassField.setPrefWidth(180);
+        newPassField.setStyle("-fx-background-color: #0F172A; -fx-text-fill: #F8FAFC; -fx-prompt-text-fill: #94A3B8; -fx-background-radius: 10px; -fx-border-color: rgba(255, 255, 255, 0.14); -fx-border-radius: 10px;");
 
         Button btnAddUser = new Button(LanguageManager.t("users_add_btn"));
         btnAddUser.getStyleClass().add("tool-btn-active");
+        btnAddUser.setStyle(ACCENT_BTN_STYLE);
         btnAddUser.setOnAction(e -> {
             String name = newUserField.getText();
             String pass = newPassField.getText();
@@ -204,7 +251,7 @@ public class SettingsView extends VBox {
 
         VBox devCard = new VBox(12);
         devCard.getStyleClass().add("settings-card");
-        devCard.setStyle("-fx-background-color: #1E293B; -fx-background-radius: 18px; -fx-padding: 24px;");
+        devCard.setStyle("-fx-background-color: #1E293B; -fx-background-radius: 18px; -fx-padding: 24px; -fx-border-color: rgba(255, 255, 255, 0.08); -fx-border-radius: 18px;");
         devCard.setMaxWidth(680);
 
         Label devTitle = new Label("🐱 Opzioni Sviluppatore");
@@ -217,11 +264,12 @@ public class SettingsView extends VBox {
 
         Button btnOpenTerminal = new Button(LanguageManager.t("open_term"));
         btnOpenTerminal.getStyleClass().add("tool-btn-active");
+        btnOpenTerminal.setStyle(ACCENT_BTN_STYLE);
         btnOpenTerminal.setOnAction(e -> app.showTerminalView());
 
         Button btnDisableDev = new Button("Disattiva modalità sviluppatore");
         btnDisableDev.getStyleClass().add("tool-btn");
-        btnDisableDev.setStyle("-fx-text-fill: #F8FAFC; -fx-background-color: #0F172A;");
+        btnDisableDev.setStyle(DARK_BTN_STYLE);
         btnDisableDev.setOnAction(e -> {
             prefs.putBoolean(KEY_DEV_MODE, false);
             devClickCount = 0;
@@ -249,6 +297,26 @@ public class SettingsView extends VBox {
         });
 
         getChildren().addAll(btnBack, title, infoCard, usersCard, devCard);
+    }
+
+    private <T> void styleDarkComboBox(ComboBox<T> combo) {
+        combo.setStyle(DARK_COMBO_STYLE);
+        combo.setButtonCell(new ListCell<>() {
+            @Override
+            protected void updateItem(T item, boolean empty) {
+                super.updateItem(item, empty);
+                setText(empty || item == null ? null : item.toString());
+                setStyle("-fx-text-fill: #F8FAFC; -fx-background-color: transparent;");
+            }
+        });
+        combo.setCellFactory(lv -> new ListCell<>() {
+            @Override
+            protected void updateItem(T item, boolean empty) {
+                super.updateItem(item, empty);
+                setText(empty || item == null ? null : item.toString());
+                setStyle("-fx-text-fill: #F8FAFC; -fx-background-color: #0F172A;");
+            }
+        });
     }
 
     private void askAndSetNewPassword(String username) {

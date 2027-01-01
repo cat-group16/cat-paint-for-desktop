@@ -36,6 +36,7 @@ public class LanguageManager {
         en.put("menu_draw", "🎨  Drawing Studio");
         en.put("menu_write", "📝  Notes Studio");
         en.put("menu_settings", "⚙  Settings");
+        en.put("menu_login", "🔐  Switch / Login");
         en.put("menu_exit", "✕  Exit");
         en.put("back_menu", "← Menu");
         en.put("undo", "↩ Undo");
@@ -158,6 +159,7 @@ public class LanguageManager {
         it.put("menu_draw", "🎨  Area Disegno");
         it.put("menu_write", "📝  Area Scrittura");
         it.put("menu_settings", "⚙  Impostazioni");
+        it.put("menu_login", "🔐  Accedi / Login");
         it.put("menu_exit", "✕  Esci");
         it.put("back_menu", "← Menu");
         it.put("undo", "↩ Annulla");
@@ -280,6 +282,7 @@ public class LanguageManager {
         es.put("menu_draw", "🎨  Área de Dibujo");
         es.put("menu_write", "📝  Área de Escritura");
         es.put("menu_settings", "⚙  Ajustes");
+        es.put("menu_login", "🔐  Cambiar / Iniciar sesión");
         es.put("menu_exit", "✕  Salir");
         es.put("back_menu", "← Menú");
         es.put("undo", "↩ Deshacer");
@@ -402,6 +405,7 @@ public class LanguageManager {
         fr.put("menu_draw", "🎨  Espace de Dessin");
         fr.put("menu_write", "📝  Espace d'Écriture");
         fr.put("menu_settings", "⚙  Paramètres");
+        fr.put("menu_login", "🔐  Changer / Connexion");
         fr.put("menu_exit", "✕  Quitter");
         fr.put("back_menu", "← Menu");
         fr.put("undo", "↩ Annuler");

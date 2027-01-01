@@ -119,12 +119,14 @@ public class MainApp extends Application {
     public void showTutorialView() {
         DesktopWindowHost host = new DesktopWindowHost();
         host.openWindow("🐱 " + LanguageManager.t("help_open_tutorial"), new TutorialView(this), 620, 560, this::showMenuView);
+        host.attachStartMenu(this);
         setRootWithTheme(host);
     }
 
     public void showHelpView() {
         DesktopWindowHost host = new DesktopWindowHost();
         host.openWindow(LanguageManager.t("help_title"), new HelpView(this), 700, 540, this::showMenuView);
+        host.attachStartMenu(this);
         setRootWithTheme(host);
     }
 
